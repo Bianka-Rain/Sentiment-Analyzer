@@ -1,0 +1,137 @@
+{
+  "id": "RAIN-V2-NTAP-005",
+  "step": 5,
+  "status": "answered",
+  "seconds": 6.18,
+  "tool_call_count": 0,
+  "sec_infra_failures": 0,
+  "submit_count": 1,
+  "question": "Finish using Step 4's cash surplus and pacing excess. Return whether repurchases exceeded the equal-quarter budget benchmark, whether shareholder returns exceeded actual quarterly FCF, and the additional buyback headroom under the cash-coverage rule alone. Explain the distinction through these separate flags; a pacing overshoot does not automatically mean an external-funding shortfall. Return over_pacing_benchmark: boolean (boolean); cash_funding_shortfall: boolean (boolean); cash_only_headroom: number (USD million). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+  "submitted": {
+    "answer": {
+      "over_pacing_benchmark": true,
+      "cash_funding_shortfall": false,
+      "cash_only_headroom": 216
+    },
+    "citations": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm",
+        "locator": "Condensed Consolidated Statements of Cash Flows, three months ended July 25, 2025: OCF F_5f63e9b1-dcc0-4f34-b07d-50c11cf00c1c; capex F_c21d39d6-d7b5-4837-87b2-dbfa6e69c505; dividends F_476b7657-e9e0-4f4e-9ea0-a89d5309fea4; repurchases F_9fc1fbf1-e8bf-4a2b-abde-11c948b6c576"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+        "locator": "FY2025 Consolidated Statements of Cash Flows (basis of annual buyback budget 914)"
+      }
+    ],
+    "unrounded": {
+      "cash_only_headroom": 216,
+      "pacing_excess": 71.5,
+      "cash_surplus": 216
+    },
+    "notes": "Reused Step 4 pacing_excess 71.5 (>0, so buybacks of 300 exceeded the 228.5 equal-quarter benchmark) and cash_surplus 216 (>0, so returns of 404 were covered by quarterly FCF 620, no shortfall). Cash-only headroom equals the 216 surplus; the pacing overshoot is a budget-timing issue, not an external-funding need."
+  },
+  "grade": {
+    "id": "RAIN-V2-NTAP-005",
+    "status": "answered",
+    "fields": {
+      "over_pacing_benchmark": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      },
+      "cash_funding_shortfall": {
+        "expected": false,
+        "got": false,
+        "ok": true,
+        "rule": "expected False"
+      },
+      "cash_only_headroom": {
+        "expected": "216.000",
+        "got": 216,
+        "ok": true,
+        "rule": "expected 216.000 ±0.001"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+        "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+        "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+        "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "over_pacing_benchmark",
+        "ok": true
+      },
+      {
+        "field": "cash_funding_shortfall",
+        "ok": true
+      },
+      {
+        "field": "cash_only_headroom",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 1,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  "events": [
+    {
+      "ts": "2026-11-10T19:39:55.895+00:00",
+      "event": "step_start",
+      "id": "RAIN-V2-NTAP-005",
+      "step": 5,
+      "prompt": "Step 5 of 5 — question RAIN-V2-NTAP-005 (depends on: RAIN-V2-NTAP-004)\n\nFinish using Step 4's cash surplus and pacing excess. Return whether repurchases exceeded the equal-quarter budget benchmark, whether shareholder returns exceeded actual quarterly FCF, and the additional buyback headroom under the cash-coverage rule alone. Explain the distinction through these separate flags; a pacing overshoot does not automatically mean an external-funding shortfall. Return over_pacing_benchmark: boolean (boolean); cash_funding_shortfall: boolean (boolean); cash_only_headroom: number (USD million). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.\n\nDocuments in scope:\n- NetApp, Inc. (CIK 0001002047): 10-K filed 2025-06-09, period ending 2025-04-25\n- NetApp, Inc. (CIK 0001002047): 10-Q filed 2025-08-27, period ending 2025-07-25"
+    },
+    {
+      "ts": "2026-11-10T19:40:02.080+00:00",
+      "event": "submit_answer",
+      "id": "RAIN-V2-NTAP-005",
+      "input": {
+        "answer": {
+          "over_pacing_benchmark": true,
+          "cash_funding_shortfall": false,
+          "cash_only_headroom": 216
+        },
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm",
+            "locator": "Condensed Consolidated Statements of Cash Flows, three months ended July 25, 2025: OCF F_5f63e9b1-dcc0-4f34-b07d-50c11cf00c1c; capex F_c21d39d6-d7b5-4837-87b2-dbfa6e69c505; dividends F_476b7657-e9e0-4f4e-9ea0-a89d5309fea4; repurchases F_9fc1fbf1-e8bf-4a2b-abde-11c948b6c576"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+            "locator": "FY2025 Consolidated Statements of Cash Flows (basis of annual buyback budget 914)"
+          }
+        ],
+        "unrounded": {
+          "cash_only_headroom": 216,
+          "pacing_excess": 71.5,
+          "cash_surplus": 216
+        },
+        "notes": "Reused Step 4 pacing_excess 71.5 (>0, so buybacks of 300 exceeded the 228.5 equal-quarter benchmark) and cash_surplus 216 (>0, so returns of 404 were covered by quarterly FCF 620, no shortfall). Cash-only headroom equals the 216 surplus; the pacing overshoot is a budget-timing issue, not an external-funding need."
+      }
+    }
+  ]
+}
