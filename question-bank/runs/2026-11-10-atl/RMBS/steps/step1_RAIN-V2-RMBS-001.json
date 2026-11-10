@@ -1,0 +1,243 @@
+{
+  "id": "RAIN-V2-RMBS-001",
+  "step": 1,
+  "status": "answered",
+  "seconds": 17.69,
+  "tool_call_count": 5,
+  "sec_infra_failures": 0,
+  "submit_count": 1,
+  "question": "Scenario: I am reviewing Rambus's Q1 2025 growth and a proposed Q2 revenue estimate. Check the GAAP revenue bridge, test whether licensing billings are interchangeable with royalties, and decide if adding the outlook components produces valid GAAP revenue guidance. First, from the 10-Q filed April 29, 2025 retrieve Q1 2025 and Q1 2024 product revenue, royalties, contract and other revenue, and total revenue. Use the USD-thousand statements converted to USD millions, not rounded release highlights. Return product25: number (USD million); royalties25: number (USD million); contract25: number (USD million); total25: number (USD million); product24: number (USD million); royalties24: number (USD million); contract24: number (USD million); total24: number (USD million). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+  "submitted": {
+    "answer": {
+      "product25": 76.309,
+      "royalties25": 73.975,
+      "contract25": 16.38,
+      "total25": 166.664,
+      "product24": 50.36,
+      "royalties24": 47.476,
+      "contract24": 20.035,
+      "total24": 117.871
+    },
+    "citations": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm",
+        "locator": "Condensed Consolidated Statements of Income (Unaudited), three months ended March 31, 2025 and 2024, in thousands; XBRL us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax facts f-115 to f-122"
+      }
+    ],
+    "unrounded": {
+      "product25": 76.309,
+      "royalties25": 73.975,
+      "contract25": 16.38,
+      "total25": 166.664,
+      "product24": 50.36,
+      "royalties24": 47.476,
+      "contract24": 20.035,
+      "total24": 117.871
+    },
+    "notes": "First step, no prior outputs. Took USD-thousand line items from the Q1 2025 10-Q income statement (scale 3) and divided by 1,000 to get USD millions."
+  },
+  "grade": {
+    "id": "RAIN-V2-RMBS-001",
+    "status": "answered",
+    "fields": {
+      "product25": {
+        "expected": "76.309",
+        "got": 76.309,
+        "ok": true,
+        "rule": "expected 76.309 ±0"
+      },
+      "royalties25": {
+        "expected": "73.975",
+        "got": 73.975,
+        "ok": true,
+        "rule": "expected 73.975 ±0"
+      },
+      "contract25": {
+        "expected": "16.380",
+        "got": 16.38,
+        "ok": true,
+        "rule": "expected 16.380 ±0"
+      },
+      "total25": {
+        "expected": "166.664",
+        "got": 166.664,
+        "ok": true,
+        "rule": "expected 166.664 ±0"
+      },
+      "product24": {
+        "expected": "50.360",
+        "got": 50.36,
+        "ok": true,
+        "rule": "expected 50.360 ±0"
+      },
+      "royalties24": {
+        "expected": "47.476",
+        "got": 47.476,
+        "ok": true,
+        "rule": "expected 47.476 ±0"
+      },
+      "contract24": {
+        "expected": "20.035",
+        "got": 20.035,
+        "ok": true,
+        "rule": "expected 20.035 ±0"
+      },
+      "total24": {
+        "expected": "117.871",
+        "got": 117.871,
+        "ok": true,
+        "rule": "expected 117.871 ±0"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [],
+    "prior_error_propagation": [],
+    "hops": 1,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  "events": [
+    {
+      "ts": "2026-11-10T19:38:59.172+00:00",
+      "event": "step_start",
+      "id": "RAIN-V2-RMBS-001",
+      "step": 1,
+      "prompt": "Step 1 of 5 — question RAIN-V2-RMBS-001 (depends on: none)\n\nScenario: I am reviewing Rambus's Q1 2025 growth and a proposed Q2 revenue estimate. Check the GAAP revenue bridge, test whether licensing billings are interchangeable with royalties, and decide if adding the outlook components produces valid GAAP revenue guidance. First, from the 10-Q filed April 29, 2025 retrieve Q1 2025 and Q1 2024 product revenue, royalties, contract and other revenue, and total revenue. Use the USD-thousand statements converted to USD millions, not rounded release highlights. Return product25: number (USD million); royalties25: number (USD million); contract25: number (USD million); total25: number (USD million); product24: number (USD million); royalties24: number (USD million); contract24: number (USD million); total24: number (USD million). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.\n\nDocuments in scope:\n- Rambus Inc. (CIK 0000917273): 10-Q filed 2025-04-29, period ending 2025-03-31"
+    },
+    {
+      "ts": "2026-11-10T19:39:01.542+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-001",
+      "tool": "edgar_list_filings",
+      "args": {
+        "cik": "0000917273",
+        "form": "10-Q",
+        "filed_from": "2025-04-28",
+        "filed_to": "2025-04-30"
+      },
+      "seconds": 0.38,
+      "infra_failure": false,
+      "result_chars": 295,
+      "result_preview": "{\n\"company\": \"RAMBUS INC\",\n\"filings\": [\n{\n\"form\": \"10-Q\",\n\"filingDate\": \"2025-04-29\",\n\"reportDate\": \"2025-03-31\",\n\"accessionNumber\": \"0000917273-25-000075\",\n\"primaryDocument\": \"rmbs-20250331.htm\",\n\"url\": \"https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm\"\n}\n]\n}"
+    },
+    {
+      "ts": "2026-11-10T19:39:05.136+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-001",
+      "tool": "search_document",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm",
+        "query": "Contract and other revenue",
+        "max_hits": 4,
+        "window": 900
+      },
+      "seconds": 1.451,
+      "infra_failure": false,
+      "result_chars": 3685,
+      "result_preview": "--- offset 5394 ---\ndeliverables and the changes to work required;\n•Success in obtaining new technology development contracts booked in the future;\n•Success in adding and maintaining new customers;\n•Success in obtaining orders from our customers, and our ability to accurately anticipate and meet our customers’ demands;\n•Success in entering and growth in new markets;\n•Levels of variation in our customers’ shipment volumes, sales prices and product mix;\n•Variation in contract and other revenue, based on varying revenue recognized from contract and other revenue;\n•Implications of short-term or lo"
+    },
+    {
+      "ts": "2026-11-10T19:39:08.202+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-001",
+      "tool": "xbrl_facts",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm",
+        "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "include_dimensional": true,
+        "limit": 40
+      },
+      "seconds": 0.037,
+      "infra_failure": false,
+      "result_chars": 625,
+      "result_preview": "{\n\"total_matches\": 2,\n\"facts\": [\n{\n\"id\": \"f-373\",\n\"concept\": \"us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax\",\n\"context\": \"c-52\",\n\"text\": \"166,664\",\n\"scale\": \"3\",\n\"sign\": null,\n\"decimals\": \"-3\",\n\"unit\": \"usd\",\n\"numeric\": true,\n\"period\": \"2025-01-01..2025-03-31\",\n\"dimensions\": [\n\"rmbs:ReportableSegmentMember\"\n]\n},\n{\n\"id\": \"f-374\",\n\"concept\": \"us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax\",\n\"context\": \"c-53\",\n\"text\": \"117,871\",\n\"scale\": \"3\",\n\"sign\": null,\n\"decimals\": \"-3\",\n\"unit\": \"usd\",\n\"numeric\": true,\n\"period\": \"2024-01-01..2024-03-31\",\n\"dimensions\": [\n\"rmbs:Reporta"
+    },
+    {
+      "ts": "2026-11-10T19:39:11.314+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-001",
+      "tool": "xbrl_facts",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm",
+        "concept": "Revenues",
+        "include_dimensional": true,
+        "limit": 40
+      },
+      "seconds": 0.037,
+      "infra_failure": false,
+      "result_chars": 35,
+      "result_preview": "{\n\"total_matches\": 0,\n\"facts\": []\n}"
+    },
+    {
+      "ts": "2026-11-10T19:39:11.393+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-001",
+      "tool": "xbrl_facts",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm",
+        "concept": "RevenueFromContractWithCustomerIncludingAssessedTax",
+        "include_dimensional": true,
+        "limit": 40
+      },
+      "seconds": 0.034,
+      "infra_failure": false,
+      "result_chars": 5001,
+      "result_preview": "{\n\"total_matches\": 18,\n\"facts\": [\n{\n\"id\": \"f-115\",\n\"concept\": \"us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax\",\n\"context\": \"c-4\",\n\"text\": \"76,309\",\n\"scale\": \"3\",\n\"sign\": null,\n\"decimals\": \"-3\",\n\"unit\": \"usd\",\n\"numeric\": true,\n\"period\": \"2025-01-01..2025-03-31\",\n\"dimensions\": [\n\"rmbs:ProductRevenueMember\"\n]\n},\n{\n\"id\": \"f-116\",\n\"concept\": \"us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax\",\n\"context\": \"c-5\",\n\"text\": \"50,360\",\n\"scale\": \"3\",\n\"sign\": null,\n\"decimals\": \"-3\",\n\"unit\": \"usd\",\n\"numeric\": true,\n\"period\": \"2024-01-01..2024-03-31\",\n\"dimensions\": [\n\"rmbs:ProductRevenu"
+    },
+    {
+      "ts": "2026-11-10T19:39:16.863+00:00",
+      "event": "submit_answer",
+      "id": "RAIN-V2-RMBS-001",
+      "input": {
+        "answer": {
+          "product25": 76.309,
+          "royalties25": 73.975,
+          "contract25": 16.38,
+          "total25": 166.664,
+          "product24": 50.36,
+          "royalties24": 47.476,
+          "contract24": 20.035,
+          "total24": 117.871
+        },
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm",
+            "locator": "Condensed Consolidated Statements of Income (Unaudited), three months ended March 31, 2025 and 2024, in thousands; XBRL us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax facts f-115 to f-122"
+          }
+        ],
+        "unrounded": {
+          "product25": 76.309,
+          "royalties25": 73.975,
+          "contract25": 16.38,
+          "total25": 166.664,
+          "product24": 50.36,
+          "royalties24": 47.476,
+          "contract24": 20.035,
+          "total24": 117.871
+        },
+        "notes": "First step, no prior outputs. Took USD-thousand line items from the Q1 2025 10-Q income statement (scale 3) and divided by 1,000 to get USD millions."
+      }
+    }
+  ]
+}
