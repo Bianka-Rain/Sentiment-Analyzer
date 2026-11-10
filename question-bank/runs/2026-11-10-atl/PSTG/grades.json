@@ -1,0 +1,353 @@
+[
+  {
+    "id": "RAIN-V2-PSTG-001",
+    "status": "answered",
+    "fields": {
+      "product": {
+        "expected": "1699.494",
+        "got": 1699.494,
+        "ok": true,
+        "rule": "expected 1699.494 ±0"
+      },
+      "subscription": {
+        "expected": "1468.670",
+        "got": 1468.67,
+        "ok": true,
+        "rule": "expected 1468.670 ±0"
+      },
+      "total": {
+        "expected": "3168.164",
+        "got": 3168.164,
+        "ok": true,
+        "rule": "expected 3168.164 ±0"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1474432/000162828025015044/pstg-20250202.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1474432/000162828025015044/pstg-20250202.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1474432/000162828025015044/pstg-20250202.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [],
+    "prior_error_propagation": [],
+    "hops": 1,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-PSTG-002",
+    "status": "answered",
+    "fields": {
+      "subscription_share": {
+        "expected": "46.36",
+        "got": 46.36,
+        "ok": true,
+        "rule": "expected 46.36 ±0.01"
+      },
+      "reconciliation_difference": {
+        "expected": "0.000",
+        "got": 0.0,
+        "ok": true,
+        "rule": "expected 0.000 ±0.001"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1474432/000162828025015044/pstg-20250202.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1474432/000162828025015044/pstg-20250202.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1474432/000162828025015044/pstg-20250202.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "subscription_share",
+        "ok": true
+      },
+      {
+        "field": "reconciliation_difference",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 1,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-PSTG-003",
+    "status": "answered",
+    "fields": {
+      "prior_product": {
+        "expected": "1622.869",
+        "got": 1622.869,
+        "ok": true,
+        "rule": "expected 1622.869 ±0"
+      },
+      "prior_subscription": {
+        "expected": "1207.752",
+        "got": 1207.752,
+        "ok": true,
+        "rule": "expected 1207.752 ±0"
+      },
+      "product_growth": {
+        "expected": "4.72",
+        "got": 4.72,
+        "ok": true,
+        "rule": "expected 4.72 ±0.01"
+      },
+      "subscription_growth": {
+        "expected": "21.60",
+        "got": 21.6,
+        "ok": true,
+        "rule": "expected 21.60 ±0.01"
+      },
+      "mix_change": {
+        "expected": "3.69",
+        "got": 3.69,
+        "ok": true,
+        "rule": "expected 3.69 ±0.01"
+      },
+      "subscription_faster": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1474432/000162828025015044/pstg-20250202.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1474432/000162828025015044/pstg-20250202.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1474432/000162828025015044/pstg-20250202.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "product_growth",
+        "ok": true
+      },
+      {
+        "field": "subscription_growth",
+        "ok": true
+      },
+      {
+        "field": "mix_change",
+        "ok": true
+      },
+      {
+        "field": "subscription_faster",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-PSTG-004",
+    "status": "answered",
+    "fields": {
+      "product_gp": {
+        "expected": "1124.147",
+        "got": 1124.147,
+        "ok": true,
+        "rule": "expected 1124.147 ±0.001"
+      },
+      "subscription_gp": {
+        "expected": "1088.562",
+        "got": 1088.562,
+        "ok": true,
+        "rule": "expected 1088.562 ±0.001"
+      },
+      "product_margin": {
+        "expected": "66.15",
+        "got": 66.15,
+        "ok": true,
+        "rule": "expected 66.15 ±0.01"
+      },
+      "subscription_margin": {
+        "expected": "74.12",
+        "got": 74.12,
+        "ok": true,
+        "rule": "expected 74.12 ±0.01"
+      },
+      "faster_and_higher_margin": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1474432/000162828025015044/pstg-20250202.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1474432/000162828025015044/pstg-20250202.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1474432/000162828025015044/pstg-20250202.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "product_gp",
+        "ok": true
+      },
+      {
+        "field": "subscription_gp",
+        "ok": true
+      },
+      {
+        "field": "product_margin",
+        "ok": true
+      },
+      {
+        "field": "subscription_margin",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 4,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-PSTG-005",
+    "status": "answered",
+    "fields": {
+      "product_gp_change": {
+        "expected": "-26.292",
+        "got": -26.292,
+        "ok": true,
+        "rule": "expected -26.292 ±0.001"
+      },
+      "subscription_gp_change": {
+        "expected": "217.810",
+        "got": 217.81,
+        "ok": true,
+        "rule": "expected 217.810 ±0.001"
+      },
+      "total_gp_change": {
+        "expected": "191.518",
+        "got": 191.518,
+        "ok": true,
+        "rule": "expected 191.518 ±0.001"
+      },
+      "subscription_contribution": {
+        "expected": "113.73",
+        "got": 113.73,
+        "ok": true,
+        "rule": "expected 113.73 ±0.01"
+      },
+      "offset_product_decline": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1474432/000162828025015044/pstg-20250202.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1474432/000162828025015044/pstg-20250202.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1474432/000162828025015044/pstg-20250202.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "product_gp_change",
+        "ok": true
+      },
+      {
+        "field": "subscription_gp_change",
+        "ok": true
+      },
+      {
+        "field": "total_gp_change",
+        "ok": true
+      },
+      {
+        "field": "subscription_contribution",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 5,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  }
+]
