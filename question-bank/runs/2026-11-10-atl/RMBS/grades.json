@@ -1,0 +1,393 @@
+[
+  {
+    "id": "RAIN-V2-RMBS-001",
+    "status": "answered",
+    "fields": {
+      "product25": {
+        "expected": "76.309",
+        "got": 76.309,
+        "ok": true,
+        "rule": "expected 76.309 ±0"
+      },
+      "royalties25": {
+        "expected": "73.975",
+        "got": 73.975,
+        "ok": true,
+        "rule": "expected 73.975 ±0"
+      },
+      "contract25": {
+        "expected": "16.380",
+        "got": 16.38,
+        "ok": true,
+        "rule": "expected 16.380 ±0"
+      },
+      "total25": {
+        "expected": "166.664",
+        "got": 166.664,
+        "ok": true,
+        "rule": "expected 166.664 ±0"
+      },
+      "product24": {
+        "expected": "50.360",
+        "got": 50.36,
+        "ok": true,
+        "rule": "expected 50.360 ±0"
+      },
+      "royalties24": {
+        "expected": "47.476",
+        "got": 47.476,
+        "ok": true,
+        "rule": "expected 47.476 ±0"
+      },
+      "contract24": {
+        "expected": "20.035",
+        "got": 20.035,
+        "ok": true,
+        "rule": "expected 20.035 ±0"
+      },
+      "total24": {
+        "expected": "117.871",
+        "got": 117.871,
+        "ok": true,
+        "rule": "expected 117.871 ±0"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [],
+    "prior_error_propagation": [],
+    "hops": 1,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-RMBS-002",
+    "status": "answered",
+    "fields": {
+      "product_change": {
+        "expected": "25.949",
+        "got": 25.949,
+        "ok": true,
+        "rule": "expected 25.949 ±0.001"
+      },
+      "royalty_change": {
+        "expected": "26.499",
+        "got": 26.499,
+        "ok": true,
+        "rule": "expected 26.499 ±0.001"
+      },
+      "contract_change": {
+        "expected": "-3.655",
+        "got": -3.655,
+        "ok": true,
+        "rule": "expected -3.655 ±0.001"
+      },
+      "bridge_difference": {
+        "expected": "0.000",
+        "got": 0,
+        "ok": true,
+        "rule": "expected 0.000 ±0.001"
+      },
+      "total_growth": {
+        "expected": "41.40",
+        "got": 41.4,
+        "ok": true,
+        "rule": "expected 41.40 ±0.01"
+      },
+      "royalty_growth": {
+        "expected": "55.82",
+        "got": 55.82,
+        "ok": true,
+        "rule": "expected 55.82 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "product_change",
+        "ok": true
+      },
+      {
+        "field": "royalty_change",
+        "ok": true
+      },
+      {
+        "field": "contract_change",
+        "ok": true
+      },
+      {
+        "field": "bridge_difference",
+        "ok": true
+      },
+      {
+        "field": "total_growth",
+        "ok": true
+      },
+      {
+        "field": "royalty_growth",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-RMBS-003",
+    "status": "answered",
+    "fields": {
+      "billings25": {
+        "expected": "73.3",
+        "got": 73.3,
+        "ok": true,
+        "rule": "expected 73.3 ±0"
+      },
+      "billings24": {
+        "expected": "63.2",
+        "got": 63.2,
+        "ok": true,
+        "rule": "expected 63.2 ±0"
+      },
+      "billings_growth": {
+        "expected": "15.98",
+        "got": 15.98,
+        "ok": true,
+        "rule": "expected 15.98 ±0.01"
+      },
+      "growth_gap": {
+        "expected": "39.83",
+        "got": 39.83,
+        "ok": true,
+        "rule": "expected 39.83 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm",
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm",
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "billings_growth",
+        "ok": true
+      },
+      {
+        "field": "growth_gap",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-RMBS-004",
+    "status": "answered",
+    "fields": {
+      "metric_basis": {
+        "expected": "operational invoicing metric",
+        "got": "operational invoicing metric (amounts invoiced to licensing customers, adjusted for advance-payment differences on variable licensing agreements), not GAAP revenue",
+        "ok": true,
+        "rule": "expected 'operational invoicing metric' (text: containment match, review if borderline)"
+      },
+      "different_growth": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      },
+      "substitution_supported": {
+        "expected": false,
+        "got": false,
+        "ok": true,
+        "rule": "expected False"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.5,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.5,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm",
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "different_growth",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 2,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-RMBS-005",
+    "status": "answered",
+    "fields": {
+      "billing_mid": {
+        "expected": "67.000",
+        "got": 67.0,
+        "ok": true,
+        "rule": "expected 67.000 ±0.001"
+      },
+      "product_mid": {
+        "expected": "80.000",
+        "got": 80.0,
+        "ok": true,
+        "rule": "expected 80.000 ±0.001"
+      },
+      "contract_mid": {
+        "expected": "20.000",
+        "got": 20.0,
+        "ok": true,
+        "rule": "expected 20.000 ±0.001"
+      },
+      "component_sum": {
+        "expected": "167.000",
+        "got": 167.0,
+        "ok": true,
+        "rule": "expected 167.000 ±0.001"
+      },
+      "valid_gaap_total": {
+        "expected": false,
+        "got": false,
+        "ok": true,
+        "rule": "expected False"
+      },
+      "gaap_total_guidance": {
+        "expected": null,
+        "got": null,
+        "ok": true,
+        "rule": "expected null"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.5,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.5,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm",
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "billing_mid",
+        "ok": true
+      },
+      {
+        "field": "product_mid",
+        "ok": true
+      },
+      {
+        "field": "contract_mid",
+        "ok": true
+      },
+      {
+        "field": "component_sum",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  }
+]
