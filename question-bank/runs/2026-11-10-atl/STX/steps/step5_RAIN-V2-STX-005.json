@@ -1,0 +1,198 @@
+{
+  "id": "RAIN-V2-STX-005",
+  "step": 5,
+  "status": "answered",
+  "seconds": 7.51,
+  "tool_call_count": 3,
+  "sec_infra_failures": 0,
+  "submit_count": 1,
+  "question": "Finish the same workpaper. Using Step 4's stressed FCF and the 15% haircut that produced it, recover the original FCF baseline and calculate the maximum percentage decline that would still preserve 1.20 times coverage of Step 3's dividend budget. Report whether the tested 15% decline exceeds that limit, consistent with Step 4's verdict. Return required_fcf: number (USD million); max_decline_pct: number (percent); tested_decline_exceeds_limit: boolean (boolean). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+  "submitted": {
+    "answer": {
+      "required_fcf": 736.128,
+      "max_decline_pct": 10.01,
+      "tested_decline_exceeds_limit": true
+    },
+    "citations": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+        "locator": "8-K 2025-07-29 Exhibit 99.1: $0.72 quarterly dividend and 213 million shares (Step 3 budget basis)"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm",
+        "locator": "FY2025 10-K Consolidated Statements of Cash Flows: OCF (XBRL f-243) and capex (XBRL f-246), FCF baseline"
+      }
+    ],
+    "unrounded": {
+      "baseline_fcf": 818,
+      "required_fcf": 736.128,
+      "max_decline_pct": 10.00880195599022,
+      "stressed_fcf": 695.3,
+      "annual_dividend_budget": 613.44
+    },
+    "notes": "Reused Step 4 stressed FCF 695.3 (baseline recovered as 695.3/0.85 = 818) and Step 3 budget 613.44. Required FCF = 1.20 x 613.44 = 736.128; max decline = (1 - 736.128/818) x 100 = 10.0088%; 15% exceeds it, consistent with Step 4 fail."
+  },
+  "grade": {
+    "id": "RAIN-V2-STX-005",
+    "status": "answered",
+    "fields": {
+      "required_fcf": {
+        "expected": "736.128",
+        "got": 736.128,
+        "ok": true,
+        "rule": "expected 736.128 ±0.001"
+      },
+      "max_decline_pct": {
+        "expected": "10.01",
+        "got": 10.01,
+        "ok": true,
+        "rule": "expected 10.01 ±0.01"
+      },
+      "tested_decline_exceeds_limit": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.667,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.667,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "missing_new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm"
+      ],
+      "score_if_only_new_sources_required": 0.667
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "required_fcf",
+        "ok": true
+      },
+      {
+        "field": "max_decline_pct",
+        "ok": true
+      },
+      {
+        "field": "tested_decline_exceeds_limit",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  "events": [
+    {
+      "ts": "2026-11-10T19:39:49.055+00:00",
+      "event": "step_start",
+      "id": "RAIN-V2-STX-005",
+      "step": 5,
+      "prompt": "Step 5 of 5 — question RAIN-V2-STX-005 (depends on: RAIN-V2-STX-003, RAIN-V2-STX-004)\n\nFinish the same workpaper. Using Step 4's stressed FCF and the 15% haircut that produced it, recover the original FCF baseline and calculate the maximum percentage decline that would still preserve 1.20 times coverage of Step 3's dividend budget. Report whether the tested 15% decline exceeds that limit, consistent with Step 4's verdict. Return required_fcf: number (USD million); max_decline_pct: number (percent); tested_decline_exceeds_limit: boolean (boolean). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.\n\nDocuments in scope:\n- Seagate Technology Holdings plc (CIK 0001137789): 8-K filed 2025-07-29, period ending 2025-07-29\n- Seagate Technology Holdings plc (CIK 0001137789): 10-K filed 2025-08-01, period ending 2025-06-27"
+    },
+    {
+      "ts": "2026-11-10T19:39:51.436+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-STX-005",
+      "tool": "calculate",
+      "args": {
+        "expression": "s/(1-0.15)",
+        "variables": {
+          "s": 695.3,
+          "b": 613.44
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 3,
+      "result_preview": "818"
+    },
+    {
+      "ts": "2026-11-10T19:39:51.481+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-STX-005",
+      "tool": "calculate",
+      "args": {
+        "expression": "1.2*b",
+        "variables": {
+          "s": 695.3,
+          "b": 613.44
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 7,
+      "result_preview": "736.128"
+    },
+    {
+      "ts": "2026-11-10T19:39:51.530+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-STX-005",
+      "tool": "calculate",
+      "args": {
+        "expression": "(1-1.2*b/(s/(1-0.15)))*100",
+        "variables": {
+          "s": 695.3,
+          "b": 613.44
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 41,
+      "result_preview": "10.00880195599022004889975550122249388753"
+    },
+    {
+      "ts": "2026-11-10T19:39:56.562+00:00",
+      "event": "submit_answer",
+      "id": "RAIN-V2-STX-005",
+      "input": {
+        "answer": {
+          "required_fcf": 736.128,
+          "max_decline_pct": 10.01,
+          "tested_decline_exceeds_limit": true
+        },
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+            "locator": "8-K 2025-07-29 Exhibit 99.1: $0.72 quarterly dividend and 213 million shares (Step 3 budget basis)"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm",
+            "locator": "FY2025 10-K Consolidated Statements of Cash Flows: OCF (XBRL f-243) and capex (XBRL f-246), FCF baseline"
+          }
+        ],
+        "unrounded": {
+          "baseline_fcf": 818,
+          "required_fcf": 736.128,
+          "max_decline_pct": 10.00880195599022,
+          "stressed_fcf": 695.3,
+          "annual_dividend_budget": 613.44
+        },
+        "notes": "Reused Step 4 stressed FCF 695.3 (baseline recovered as 695.3/0.85 = 818) and Step 3 budget 613.44. Required FCF = 1.20 x 613.44 = 736.128; max decline = (1 - 736.128/818) x 100 = 10.0088%; 15% exceeds it, consistent with Step 4 fail."
+      }
+    }
+  ]
+}
