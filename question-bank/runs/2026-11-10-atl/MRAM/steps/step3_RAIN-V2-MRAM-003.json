@@ -1,0 +1,286 @@
+{
+  "id": "RAIN-V2-MRAM-003",
+  "step": 3,
+  "status": "answered",
+  "seconds": 15.63,
+  "tool_call_count": 7,
+  "sec_infra_failures": 0,
+  "submit_count": 1,
+  "question": "Use Step 2's actual Q1 revenue. In Exhibit 99.1 of the April 30, 2025 8-K, retrieve the Q2 revenue guidance range, calculate its midpoint, and compute sequential growth at the lower bound, midpoint and upper bound. Treat all three as guidance scenarios. Return q2_low: number (USD million); q2_high: number (USD million); q2_mid: number (USD million); growth_low: number (percent); growth_mid: number (percent); growth_high: number (percent). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+  "submitted": {
+    "answer": {
+      "q2_low": 12.5,
+      "q2_high": 13.5,
+      "q2_mid": 13.0,
+      "growth_low": -4.86,
+      "growth_mid": -1.05,
+      "growth_high": 2.76
+    },
+    "citations": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "locator": "Exhibit 99.1 press release, Business Outlook section: Q2 2025 total revenue range $12.5 million to $13.5 million"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm",
+        "locator": "Q1 2025 total revenue 13,138 thousand (XBRL Tc_FjkhCA801EamRv_YKiOc5Q_5_3), reused from Step 2"
+      }
+    ],
+    "unrounded": {
+      "q1_revenue": 13.138,
+      "q2_low": 12.5,
+      "q2_high": 13.5,
+      "q2_mid": 13,
+      "growth_low": -4.85614248744101,
+      "growth_mid": -1.0503881869386513,
+      "growth_high": 2.755366113563708
+    },
+    "notes": "Reused Step 2 Q1 revenue 13.138 (unrounded). Sequential growth = (guidance scenario - 13.138)/13.138*100 for low, midpoint and high; these are guidance scenarios, not actuals."
+  },
+  "grade": {
+    "id": "RAIN-V2-MRAM-003",
+    "status": "answered",
+    "fields": {
+      "q2_low": {
+        "expected": "12.5",
+        "got": 12.5,
+        "ok": true,
+        "rule": "expected 12.5 ±0"
+      },
+      "q2_high": {
+        "expected": "13.5",
+        "got": 13.5,
+        "ok": true,
+        "rule": "expected 13.5 ±0"
+      },
+      "q2_mid": {
+        "expected": "13.000",
+        "got": 13.0,
+        "ok": true,
+        "rule": "expected 13.000 ±0.001"
+      },
+      "growth_low": {
+        "expected": "-4.86",
+        "got": -4.86,
+        "ok": true,
+        "rule": "expected -4.86 ±0.01"
+      },
+      "growth_mid": {
+        "expected": "-1.05",
+        "got": -1.05,
+        "ok": true,
+        "rule": "expected -1.05 ±0.01"
+      },
+      "growth_high": {
+        "expected": "2.76",
+        "got": 2.76,
+        "ok": true,
+        "rule": "expected 2.76 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "q2_mid",
+        "ok": true
+      },
+      {
+        "field": "growth_low",
+        "ok": true
+      },
+      {
+        "field": "growth_mid",
+        "ok": true
+      },
+      {
+        "field": "growth_high",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  "events": [
+    {
+      "ts": "2026-11-10T19:39:49.036+00:00",
+      "event": "step_start",
+      "id": "RAIN-V2-MRAM-003",
+      "step": 3,
+      "prompt": "Step 3 of 5 — question RAIN-V2-MRAM-003 (depends on: RAIN-V2-MRAM-002)\n\nUse Step 2's actual Q1 revenue. In Exhibit 99.1 of the April 30, 2025 8-K, retrieve the Q2 revenue guidance range, calculate its midpoint, and compute sequential growth at the lower bound, midpoint and upper bound. Treat all three as guidance scenarios. Return q2_low: number (USD million); q2_high: number (USD million); q2_mid: number (USD million); growth_low: number (percent); growth_mid: number (percent); growth_high: number (percent). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.\n\nDocuments in scope:\n- Everspin Technologies, Inc. (CIK 0001438423): 8-K filed 2025-04-30, period ending 2025-04-30\n- Everspin Technologies, Inc. (CIK 0001438423): 10-Q filed 2025-04-30, period ending 2025-03-31"
+    },
+    {
+      "ts": "2026-11-10T19:39:51.182+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-003",
+      "tool": "edgar_list_filings",
+      "args": {
+        "cik": "0001438423",
+        "form": "8-K",
+        "filed_from": "2025-04-30",
+        "filed_to": "2025-04-30"
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 317,
+      "result_preview": "{\n\"company\": \"EVERSPIN TECHNOLOGIES INC.\",\n\"filings\": [\n{\n\"form\": \"8-K\",\n\"filingDate\": \"2025-04-30\",\n\"reportDate\": \"2025-04-30\",\n\"accessionNumber\": \"0001558370-25-005987\",\n\"primaryDocument\": \"mram-20250430x8k.htm\",\n\"url\": \"https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430x8k.htm\"\n}\n]\n}"
+    },
+    {
+      "ts": "2026-11-10T19:39:53.402+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-003",
+      "tool": "edgar_filing_files",
+      "args": {
+        "cik": "0001438423",
+        "accession": "0001558370-25-005987"
+      },
+      "seconds": 0.311,
+      "infra_failure": false,
+      "result_chars": 942,
+      "result_preview": "[\n{\n\"name\": \"0001558370-25-005987-index-headers.html\",\n\"url\": \"https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/0001558370-25-005987-index-headers.html\",\n\"size\": \"\"\n},\n{\n\"name\": \"0001558370-25-005987-index.html\",\n\"url\": \"https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/0001558370-25-005987-index.html\",\n\"size\": \"\"\n},\n{\n\"name\": \"0001558370-25-005987.txt\",\n\"url\": \"https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/0001558370-25-005987.txt\",\n\"size\": \"\"\n},\n{\n\"name\": \"mram-20250430x8k.htm\",\n\"url\": \"https://www.sec.gov/Archives/edgar/data/1438423/00"
+    },
+    {
+      "ts": "2026-11-10T19:39:56.382+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-003",
+      "tool": "search_document",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "query": "Outlook",
+        "max_hits": 3,
+        "window": 700
+      },
+      "seconds": 0.511,
+      "infra_failure": false,
+      "result_chars": 2162,
+      "result_preview": "--- offset 2955 ---\nOfficer. “We did not experience any tariff related impact on our Q1 results. Based on the United States current exemption for semiconductors and our shipping terms into China, our guidance for the second quarter does not include potential impact from tariffs. However, the situation continues to be fluid, and we are monitoring it closely.”\nBusiness Outlook\nFor the second quarter 2025, Everspin expects total revenue in a range of $12.5 million to $13.5 million and GAAP net (loss) income per basic share to be between $(0.05) and $0.00. Non-GAAP net income per basic share is an"
+    },
+    {
+      "ts": "2026-11-10T19:39:58.890+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-003",
+      "tool": "calculate",
+      "args": {
+        "expression": "(l+h)/2",
+        "variables": {
+          "l": 12.5,
+          "h": 13.5
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 2,
+      "result_preview": "13"
+    },
+    {
+      "ts": "2026-11-10T19:39:58.935+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-003",
+      "tool": "calculate",
+      "args": {
+        "expression": "(g-q)/q*100",
+        "variables": {
+          "g": 12.5,
+          "q": 13.138
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 42,
+      "result_preview": "-4.856142487441010808342213426701172172325"
+    },
+    {
+      "ts": "2026-11-10T19:39:58.978+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-003",
+      "tool": "calculate",
+      "args": {
+        "expression": "(g-q)/q*100",
+        "variables": {
+          "g": 13,
+          "q": 13.138
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 42,
+      "result_preview": "-1.050388186938651240675901963769219059218"
+    },
+    {
+      "ts": "2026-11-10T19:39:59.021+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-003",
+      "tool": "calculate",
+      "args": {
+        "expression": "(g-q)/q*100",
+        "variables": {
+          "g": 13.5,
+          "q": 13.138
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 41,
+      "result_preview": "2.755366113563708326990409499162734053889"
+    },
+    {
+      "ts": "2026-11-10T19:40:04.663+00:00",
+      "event": "submit_answer",
+      "id": "RAIN-V2-MRAM-003",
+      "input": {
+        "answer": {
+          "q2_low": 12.5,
+          "q2_high": 13.5,
+          "q2_mid": 13.0,
+          "growth_low": -4.86,
+          "growth_mid": -1.05,
+          "growth_high": 2.76
+        },
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+            "locator": "Exhibit 99.1 press release, Business Outlook section: Q2 2025 total revenue range $12.5 million to $13.5 million"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm",
+            "locator": "Q1 2025 total revenue 13,138 thousand (XBRL Tc_FjkhCA801EamRv_YKiOc5Q_5_3), reused from Step 2"
+          }
+        ],
+        "unrounded": {
+          "q1_revenue": 13.138,
+          "q2_low": 12.5,
+          "q2_high": 13.5,
+          "q2_mid": 13,
+          "growth_low": -4.85614248744101,
+          "growth_mid": -1.0503881869386513,
+          "growth_high": 2.755366113563708
+        },
+        "notes": "Reused Step 2 Q1 revenue 13.138 (unrounded). Sequential growth = (guidance scenario - 13.138)/13.138*100 for low, midpoint and high; these are guidance scenarios, not actuals."
+      }
+    }
+  ]
+}
