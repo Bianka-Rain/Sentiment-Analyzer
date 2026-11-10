@@ -1,0 +1,8 @@
+# 离线验证器
+time: 2026-11-10T19:30:32Z
+commit: 1b5c0573 (rain)
+python: Python 3.14.7
+command: python3 tools/validate_question_bank.py
+
+exit=0
+source_html_verified=false: 未提供 --source-cache，SEC 原始 HTML 的 SHA-256 未在本次复核

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "version": 2,
+  "companies": 8,
+  "sets": 8,
+  "questions_per_set": 5,
+  "questions": 40,
+  "dependency_edges": 42,
+  "derived_outputs_checked": 114,
+  "hops_distribution": {
+    "1": 8,
+    "2": 7,
+    "3": 19,
+    "4": 5,
+    "5": 1
+  },
+  "filing_types": {
+    "10-K": 17,
+    "10-Q": 10,
+    "8-K": 13
+  },
+  "evidence_locations_checked": 189,
+  "source_pages": 25,
+  "source_html_verified": false,
+  "model_calls": 0
+}
