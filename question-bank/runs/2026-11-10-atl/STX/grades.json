@@ -1,0 +1,346 @@
+[
+  {
+    "id": "RAIN-V2-STX-001",
+    "status": "answered",
+    "fields": {
+      "ocf": {
+        "expected": "1083",
+        "got": 1083,
+        "ok": true,
+        "rule": "expected 1083 ±0"
+      },
+      "capex": {
+        "expected": "265",
+        "got": 265,
+        "ok": true,
+        "rule": "expected 265 ±0"
+      },
+      "fcf": {
+        "expected": "818.000",
+        "got": 818,
+        "ok": true,
+        "rule": "expected 818.000 ±0.001"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "fcf",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 2,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-STX-002",
+    "status": "answered",
+    "fields": {
+      "dividends": {
+        "expected": "600",
+        "got": 600,
+        "ok": true,
+        "rule": "expected 600 ±0"
+      },
+      "coverage": {
+        "expected": "1.36",
+        "got": 1.36,
+        "ok": true,
+        "rule": "expected 1.36 ±0.01"
+      },
+      "residual": {
+        "expected": "218.000",
+        "got": 218,
+        "ok": true,
+        "rule": "expected 218.000 ±0.001"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "coverage",
+        "ok": true
+      },
+      {
+        "field": "residual",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 2,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-STX-003",
+    "status": "answered",
+    "fields": {
+      "rate": {
+        "expected": "0.72",
+        "got": 0.72,
+        "ok": true,
+        "rule": "expected 0.72 ±0"
+      },
+      "shares": {
+        "expected": "213",
+        "got": 213,
+        "ok": true,
+        "rule": "expected 213 ±0"
+      },
+      "annual_dividend_budget": {
+        "expected": "613.440",
+        "got": 613.44,
+        "ok": true,
+        "rule": "expected 613.440 ±0.001"
+      },
+      "increase": {
+        "expected": "13.440",
+        "got": 13.44,
+        "ok": true,
+        "rule": "expected 13.440 ±0.001"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.667,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.667,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "annual_dividend_budget",
+        "ok": true
+      },
+      {
+        "field": "increase",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-STX-004",
+    "status": "answered",
+    "fields": {
+      "stressed_fcf": {
+        "expected": "695.300",
+        "got": 695.3,
+        "ok": true,
+        "rule": "expected 695.300 ±0.001"
+      },
+      "stressed_coverage": {
+        "expected": "1.13",
+        "got": 1.13,
+        "ok": true,
+        "rule": "expected 1.13 ±0.01"
+      },
+      "residual": {
+        "expected": "81.860",
+        "got": 81.86,
+        "ok": true,
+        "rule": "expected 81.860 ±0.001"
+      },
+      "passes": {
+        "expected": false,
+        "got": false,
+        "ok": true,
+        "rule": "expected False"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.667,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.667,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "missing_new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm"
+      ],
+      "score_if_only_new_sources_required": 0.667
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "stressed_fcf",
+        "ok": true
+      },
+      {
+        "field": "stressed_coverage",
+        "ok": true
+      },
+      {
+        "field": "residual",
+        "ok": true
+      },
+      {
+        "field": "passes",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-STX-005",
+    "status": "answered",
+    "fields": {
+      "required_fcf": {
+        "expected": "736.128",
+        "got": 736.128,
+        "ok": true,
+        "rule": "expected 736.128 ±0.001"
+      },
+      "max_decline_pct": {
+        "expected": "10.01",
+        "got": 10.01,
+        "ok": true,
+        "rule": "expected 10.01 ±0.01"
+      },
+      "tested_decline_exceeds_limit": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.667,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.667,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "missing_new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm"
+      ],
+      "score_if_only_new_sources_required": 0.667
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "required_fcf",
+        "ok": true
+      },
+      {
+        "field": "max_decline_pct",
+        "ok": true
+      },
+      {
+        "field": "tested_decline_exceeds_limit",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  }
+]
