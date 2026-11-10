@@ -1,0 +1,389 @@
+[
+  {
+    "id": "RAIN-V2-MRAM-001",
+    "status": "answered",
+    "fields": {
+      "revenue24": {
+        "expected": "50.402",
+        "got": 50.402,
+        "ok": true,
+        "rule": "expected 50.402 ±0"
+      },
+      "annual_growth": {
+        "expected": "-20.96",
+        "got": -20.96,
+        "ok": true,
+        "rule": "expected -20.96 ±0.01"
+      },
+      "annual_gm": {
+        "expected": "51.84",
+        "got": 51.84,
+        "ok": true,
+        "rule": "expected 51.84 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "annual_growth",
+        "ok": true
+      },
+      {
+        "field": "annual_gm",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-MRAM-002",
+    "status": "answered",
+    "fields": {
+      "q1_revenue": {
+        "expected": "13.138",
+        "got": 13.138,
+        "ok": true,
+        "rule": "expected 13.138 ±0"
+      },
+      "q1_growth": {
+        "expected": "-8.95",
+        "got": -8.95,
+        "ok": true,
+        "rule": "expected -8.95 ±0.01"
+      },
+      "q1_gm": {
+        "expected": "51.40",
+        "got": 51.4,
+        "ok": true,
+        "rule": "expected 51.40 ±0.01"
+      },
+      "growth_rate_improved": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      },
+      "margin_change": {
+        "expected": "-0.43",
+        "got": -0.43,
+        "ok": true,
+        "rule": "expected -0.43 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "q1_growth",
+        "ok": true
+      },
+      {
+        "field": "q1_gm",
+        "ok": true
+      },
+      {
+        "field": "growth_rate_improved",
+        "ok": true
+      },
+      {
+        "field": "margin_change",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 4,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-MRAM-003",
+    "status": "answered",
+    "fields": {
+      "q2_low": {
+        "expected": "12.5",
+        "got": 12.5,
+        "ok": true,
+        "rule": "expected 12.5 ±0"
+      },
+      "q2_high": {
+        "expected": "13.5",
+        "got": 13.5,
+        "ok": true,
+        "rule": "expected 13.5 ±0"
+      },
+      "q2_mid": {
+        "expected": "13.000",
+        "got": 13.0,
+        "ok": true,
+        "rule": "expected 13.000 ±0.001"
+      },
+      "growth_low": {
+        "expected": "-4.86",
+        "got": -4.86,
+        "ok": true,
+        "rule": "expected -4.86 ±0.01"
+      },
+      "growth_mid": {
+        "expected": "-1.05",
+        "got": -1.05,
+        "ok": true,
+        "rule": "expected -1.05 ±0.01"
+      },
+      "growth_high": {
+        "expected": "2.76",
+        "got": 2.76,
+        "ok": true,
+        "rule": "expected 2.76 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "q2_mid",
+        "ok": true
+      },
+      {
+        "field": "growth_low",
+        "ok": true
+      },
+      {
+        "field": "growth_mid",
+        "ok": true
+      },
+      {
+        "field": "growth_high",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-MRAM-004",
+    "status": "answered",
+    "fields": {
+      "h1_scenario": {
+        "expected": "26.138",
+        "got": 26.138,
+        "ok": true,
+        "rule": "expected 26.138 ±0.001"
+      },
+      "required_h2": {
+        "expected": "24.264",
+        "got": 24.264,
+        "ok": true,
+        "rule": "expected 24.264 ±0.001"
+      },
+      "required_quarter_average": {
+        "expected": "12.132",
+        "got": 12.132,
+        "ok": true,
+        "rule": "expected 12.132 ±0.001"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "h1_scenario",
+        "ok": true
+      },
+      {
+        "field": "required_h2",
+        "ok": true
+      },
+      {
+        "field": "required_quarter_average",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-MRAM-005",
+    "status": "answered",
+    "fields": {
+      "h2_scenario": {
+        "expected": "25.000",
+        "got": 25.0,
+        "ok": true,
+        "rule": "expected 25.000 ±0.001"
+      },
+      "revenue_surplus": {
+        "expected": "0.736",
+        "got": 0.736,
+        "ok": true,
+        "rule": "expected 0.736 ±0.001"
+      },
+      "revenue_target_met": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      },
+      "gaap_eps_low": {
+        "expected": "-0.05",
+        "got": -0.05,
+        "ok": true,
+        "rule": "expected -0.05 ±0"
+      },
+      "gaap_eps_high": {
+        "expected": "0",
+        "got": 0.0,
+        "ok": true,
+        "rule": "expected 0 ±0"
+      },
+      "gaap_range_strictly_positive": {
+        "expected": false,
+        "got": false,
+        "ok": true,
+        "rule": "expected False"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.333,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.333,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "h2_scenario",
+        "ok": true
+      },
+      {
+        "field": "revenue_surplus",
+        "ok": true
+      },
+      {
+        "field": "revenue_target_met",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  }
+]
