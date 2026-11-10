@@ -1,0 +1,223 @@
+{
+  "id": "RAIN-V2-RMBS-003",
+  "step": 3,
+  "status": "answered",
+  "seconds": 16.29,
+  "tool_call_count": 5,
+  "sec_infra_failures": 0,
+  "submit_count": 1,
+  "question": "Compare Step 2's GAAP royalty growth with licensing billings in Exhibit 99.1 of the April 28, 2025 8-K. Retrieve reported licensing billings for Q1 2025 and Q1 2024, use their disclosed one-decimal USD-million precision, calculate billings growth, and compute GAAP royalty growth minus billings growth in percentage points. Return billings25: number (USD million); billings24: number (USD million); billings_growth: number (percent); growth_gap: number (percentage points). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+  "submitted": {
+    "answer": {
+      "billings25": 73.3,
+      "billings24": 63.2,
+      "billings_growth": 15.98,
+      "growth_gap": 39.83
+    },
+    "citations": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm",
+        "locator": "Exhibit 99.1, Quarterly Financial Review - Supplemental Information table, Licensing billings (operational metric) three months ended March 31, 2025 and 2024"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm",
+        "locator": "Condensed Consolidated Statements of Income, Royalties (XBRL f-117, f-118), source of Step 2 royalty growth"
+      }
+    ],
+    "unrounded": {
+      "billings25": 73.3,
+      "billings24": 63.2,
+      "billings_growth": 15.981012658227849,
+      "growth_gap": 39.83455731396863
+    },
+    "notes": "Reused Step 2 unrounded royalty growth (55.8155699721...%). Billings growth = (73.3-63.2)/63.2 x 100 at disclosed one-decimal precision; gap = royalty growth minus billings growth. Licensing billings is a non-GAAP operational metric, not interchangeable with GAAP royalties."
+  },
+  "grade": {
+    "id": "RAIN-V2-RMBS-003",
+    "status": "answered",
+    "fields": {
+      "billings25": {
+        "expected": "73.3",
+        "got": 73.3,
+        "ok": true,
+        "rule": "expected 73.3 ±0"
+      },
+      "billings24": {
+        "expected": "63.2",
+        "got": 63.2,
+        "ok": true,
+        "rule": "expected 63.2 ±0"
+      },
+      "billings_growth": {
+        "expected": "15.98",
+        "got": 15.98,
+        "ok": true,
+        "rule": "expected 15.98 ±0.01"
+      },
+      "growth_gap": {
+        "expected": "39.83",
+        "got": 39.83,
+        "ok": true,
+        "rule": "expected 39.83 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm",
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm",
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "billings_growth",
+        "ok": true
+      },
+      {
+        "field": "growth_gap",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  "events": [
+    {
+      "ts": "2026-11-10T19:39:29.261+00:00",
+      "event": "step_start",
+      "id": "RAIN-V2-RMBS-003",
+      "step": 3,
+      "prompt": "Step 3 of 5 — question RAIN-V2-RMBS-003 (depends on: RAIN-V2-RMBS-002)\n\nCompare Step 2's GAAP royalty growth with licensing billings in Exhibit 99.1 of the April 28, 2025 8-K. Retrieve reported licensing billings for Q1 2025 and Q1 2024, use their disclosed one-decimal USD-million precision, calculate billings growth, and compute GAAP royalty growth minus billings growth in percentage points. Return billings25: number (USD million); billings24: number (USD million); billings_growth: number (percent); growth_gap: number (percentage points). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.\n\nDocuments in scope:\n- Rambus Inc. (CIK 0000917273): 8-K filed 2025-04-28, period ending 2025-04-28\n- Rambus Inc. (CIK 0000917273): 10-Q filed 2025-04-29, period ending 2025-03-31"
+    },
+    {
+      "ts": "2026-11-10T19:39:31.552+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-003",
+      "tool": "edgar_list_filings",
+      "args": {
+        "cik": "0000917273",
+        "form": "8-K",
+        "filed_from": "2025-04-28",
+        "filed_to": "2025-04-28"
+      },
+      "seconds": 0.003,
+      "infra_failure": false,
+      "result_chars": 294,
+      "result_preview": "{\n\"company\": \"RAMBUS INC\",\n\"filings\": [\n{\n\"form\": \"8-K\",\n\"filingDate\": \"2025-04-28\",\n\"reportDate\": \"2025-04-28\",\n\"accessionNumber\": \"0000917273-25-000072\",\n\"primaryDocument\": \"rmbs-20250428.htm\",\n\"url\": \"https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-20250428.htm\"\n}\n]\n}"
+    },
+    {
+      "ts": "2026-11-10T19:39:33.883+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-003",
+      "tool": "edgar_filing_files",
+      "args": {
+        "cik": "0000917273",
+        "accession": "0000917273-25-000072"
+      },
+      "seconds": 0.282,
+      "infra_failure": false,
+      "result_chars": 932,
+      "result_preview": "[\n{\n\"name\": \"0000917273-25-000072-index-headers.html\",\n\"url\": \"https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/0000917273-25-000072-index-headers.html\",\n\"size\": \"\"\n},\n{\n\"name\": \"0000917273-25-000072-index.html\",\n\"url\": \"https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/0000917273-25-000072-index.html\",\n\"size\": \"\"\n},\n{\n\"name\": \"0000917273-25-000072.txt\",\n\"url\": \"https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/0000917273-25-000072.txt\",\n\"size\": \"\"\n},\n{\n\"name\": \"R1.htm\",\n\"url\": \"https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/R"
+    },
+    {
+      "ts": "2026-11-10T19:39:36.805+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-003",
+      "tool": "search_document",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm",
+        "query": "licensing billings",
+        "max_hits": 8,
+        "window": 700
+      },
+      "seconds": 0.417,
+      "infra_failure": false,
+      "result_chars": 5045,
+      "result_preview": "--- offset 593 ---\nover year\n•Generated outstanding quarterly cash from operations of $77.4 million\nSAN JOSE, Calif. – April 28, 2025 – Rambus Inc. (NASDAQ:RMBS), a provider of industry-leading chips and IP making data faster and safer, today reported financial results for the first quarter ended March 31, 2025. GAAP revenue for the first quarter was $166.7 million, licensing billings were $73.3 million, product revenue was $76.3 million, and contract and other revenue was $16.4 million. The Company also generated $77.4 million in cash provided by operating activities in the first quarter.\n“We"
+    },
+    {
+      "ts": "2026-11-10T19:39:39.683+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-003",
+      "tool": "calculate",
+      "args": {
+        "expression": "(b25-b24)/b24*100",
+        "variables": {
+          "b25": 73.3,
+          "b24": 63.2
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 41,
+      "result_preview": "15.98101265822784810126582278481012658228"
+    },
+    {
+      "ts": "2026-11-10T19:39:39.731+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-003",
+      "tool": "calculate",
+      "args": {
+        "expression": "rg-((b25-b24)/b24*100)",
+        "variables": {
+          "b25": 73.3,
+          "b24": 63.2,
+          "rg": 55.81556997219648
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 41,
+      "result_preview": "39.83455731396863189873417721518987341772"
+    },
+    {
+      "ts": "2026-11-10T19:39:45.546+00:00",
+      "event": "submit_answer",
+      "id": "RAIN-V2-RMBS-003",
+      "input": {
+        "answer": {
+          "billings25": 73.3,
+          "billings24": 63.2,
+          "billings_growth": 15.98,
+          "growth_gap": 39.83
+        },
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm",
+            "locator": "Exhibit 99.1, Quarterly Financial Review - Supplemental Information table, Licensing billings (operational metric) three months ended March 31, 2025 and 2024"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm",
+            "locator": "Condensed Consolidated Statements of Income, Royalties (XBRL f-117, f-118), source of Step 2 royalty growth"
+          }
+        ],
+        "unrounded": {
+          "billings25": 73.3,
+          "billings24": 63.2,
+          "billings_growth": 15.981012658227849,
+          "growth_gap": 39.83455731396863
+        },
+        "notes": "Reused Step 2 unrounded royalty growth (55.8155699721...%). Billings growth = (73.3-63.2)/63.2 x 100 at disclosed one-decimal precision; gap = royalty growth minus billings growth. Licensing billings is a non-GAAP operational metric, not interchangeable with GAAP royalties."
+      }
+    }
+  ]
+}
