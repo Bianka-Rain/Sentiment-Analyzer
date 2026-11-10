@@ -1,0 +1,210 @@
+{
+  "id": "RAIN-V2-MRAM-005",
+  "step": 5,
+  "status": "answered",
+  "seconds": 7.38,
+  "tool_call_count": 3,
+  "sec_infra_failures": 0,
+  "submit_count": 1,
+  "question": "Finish the scenario using Step 4's required H2 revenue. Hypothetically let both H2 quarters equal the Q2 guidance lower bound from Step 3. Calculate H2 revenue and surplus over the required H2 amount; return whether the annual revenue target is met. Separately retrieve Q2 GAAP EPS guidance from the April 30 release and state whether the entire disclosed range is strictly positive. Do not turn the revenue scenario into a guaranteed profitability claim. Return h2_scenario: number (USD million); revenue_surplus: number (USD million); revenue_target_met: boolean (boolean); gaap_eps_low: number (USD per basic share); gaap_eps_high: number (USD per basic share); gaap_range_strictly_positive: boolean (boolean). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+  "submitted": {
+    "answer": {
+      "h2_scenario": 25.0,
+      "revenue_surplus": 0.736,
+      "revenue_target_met": true,
+      "gaap_eps_low": -0.05,
+      "gaap_eps_high": 0.0,
+      "gaap_range_strictly_positive": false
+    },
+    "citations": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "locator": "Exhibit 99.1 Business Outlook: Q2 2025 revenue $12.5M-$13.5M; GAAP net (loss) income per basic share between $(0.05) and $0.00"
+      }
+    ],
+    "unrounded": {
+      "q2_low": 12.5,
+      "required_h2": 24.264,
+      "h2_scenario": 25,
+      "revenue_surplus": 0.736,
+      "gaap_eps_low": -0.05,
+      "gaap_eps_high": 0
+    },
+    "notes": "Reused Step 3 Q2 low bound 12.5 and Step 4 required H2 24.264. H2 = 2 x 12.5 = 25.0, surplus 0.736 so the hypothetical revenue target is met; GAAP EPS range $(0.05) to $0.00 is not strictly positive, so the revenue scenario implies no guaranteed profitability."
+  },
+  "grade": {
+    "id": "RAIN-V2-MRAM-005",
+    "status": "answered",
+    "fields": {
+      "h2_scenario": {
+        "expected": "25.000",
+        "got": 25.0,
+        "ok": true,
+        "rule": "expected 25.000 ±0.001"
+      },
+      "revenue_surplus": {
+        "expected": "0.736",
+        "got": 0.736,
+        "ok": true,
+        "rule": "expected 0.736 ±0.001"
+      },
+      "revenue_target_met": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      },
+      "gaap_eps_low": {
+        "expected": "-0.05",
+        "got": -0.05,
+        "ok": true,
+        "rule": "expected -0.05 ±0"
+      },
+      "gaap_eps_high": {
+        "expected": "0",
+        "got": 0.0,
+        "ok": true,
+        "rule": "expected 0 ±0"
+      },
+      "gaap_range_strictly_positive": {
+        "expected": false,
+        "got": false,
+        "ok": true,
+        "rule": "expected False"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.333,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.333,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "h2_scenario",
+        "ok": true
+      },
+      {
+        "field": "revenue_surplus",
+        "ok": true
+      },
+      {
+        "field": "revenue_target_met",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  "events": [
+    {
+      "ts": "2026-11-10T19:40:14.046+00:00",
+      "event": "step_start",
+      "id": "RAIN-V2-MRAM-005",
+      "step": 5,
+      "prompt": "Step 5 of 5 — question RAIN-V2-MRAM-005 (depends on: RAIN-V2-MRAM-003, RAIN-V2-MRAM-004)\n\nFinish the scenario using Step 4's required H2 revenue. Hypothetically let both H2 quarters equal the Q2 guidance lower bound from Step 3. Calculate H2 revenue and surplus over the required H2 amount; return whether the annual revenue target is met. Separately retrieve Q2 GAAP EPS guidance from the April 30 release and state whether the entire disclosed range is strictly positive. Do not turn the revenue scenario into a guaranteed profitability claim. Return h2_scenario: number (USD million); revenue_surplus: number (USD million); revenue_target_met: boolean (boolean); gaap_eps_low: number (USD per basic share); gaap_eps_high: number (USD per basic share); gaap_range_strictly_positive: boolean (boolean). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.\n\nDocuments in scope:\n- Everspin Technologies, Inc. (CIK 0001438423): 8-K filed 2025-04-30, period ending 2025-04-30\n- Everspin Technologies, Inc. (CIK 0001438423): 10-Q filed 2025-04-30, period ending 2025-03-31\n- Everspin Technologies, Inc. (CIK 0001438423): 10-K filed 2025-02-27, period ending 2024-12-31"
+    },
+    {
+      "ts": "2026-11-10T19:40:16.876+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-005",
+      "tool": "calculate",
+      "args": {
+        "expression": "2*l",
+        "variables": {
+          "l": 12.5
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 2,
+      "result_preview": "25"
+    },
+    {
+      "ts": "2026-11-10T19:40:16.927+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-005",
+      "tool": "calculate",
+      "args": {
+        "expression": "2*l - req",
+        "variables": {
+          "l": 12.5,
+          "req": 24.264
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 5,
+      "result_preview": "0.736"
+    },
+    {
+      "ts": "2026-11-10T19:40:16.992+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-005",
+      "tool": "search_document",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "query": "GAAP net (loss) income per basic share",
+        "max_hits": 2,
+        "window": 300
+      },
+      "seconds": 0.016,
+      "infra_failure": false,
+      "result_chars": 320,
+      "result_preview": "--- offset 3072 ---\nmonitoring it closely.”\nBusiness Outlook\nFor the second quarter 2025, Everspin expects total revenue in a range of $12.5 million to $13.5 million and GAAP net (loss) income per basic share to be between $(0.05) and $0.00. Non-GAAP net income per basic share is anticipated to be between $0.00 and $0."
+    },
+    {
+      "ts": "2026-11-10T19:40:21.425+00:00",
+      "event": "submit_answer",
+      "id": "RAIN-V2-MRAM-005",
+      "input": {
+        "answer": {
+          "h2_scenario": 25.0,
+          "revenue_surplus": 0.736,
+          "revenue_target_met": true,
+          "gaap_eps_low": -0.05,
+          "gaap_eps_high": 0.0,
+          "gaap_range_strictly_positive": false
+        },
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+            "locator": "Exhibit 99.1 Business Outlook: Q2 2025 revenue $12.5M-$13.5M; GAAP net (loss) income per basic share between $(0.05) and $0.00"
+          }
+        ],
+        "unrounded": {
+          "q2_low": 12.5,
+          "required_h2": 24.264,
+          "h2_scenario": 25,
+          "revenue_surplus": 0.736,
+          "gaap_eps_low": -0.05,
+          "gaap_eps_high": 0
+        },
+        "notes": "Reused Step 3 Q2 low bound 12.5 and Step 4 required H2 24.264. H2 = 2 x 12.5 = 25.0, surplus 0.736 so the hypothetical revenue target is met; GAAP EPS range $(0.05) to $0.00 is not strictly positive, so the revenue scenario implies no guaranteed profitability."
+      }
+    }
+  ]
+}
