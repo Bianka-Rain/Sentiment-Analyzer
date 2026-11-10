@@ -1,0 +1,325 @@
+[
+  {
+    "id": "RAIN-V2-WDC-001",
+    "status": "answered",
+    "fields": {
+      "separation_date": {
+        "expected": "2025-02-21",
+        "got": "2025-02-21",
+        "ok": true,
+        "rule": "expected '2025-02-21' (text: containment match, review if borderline)"
+      },
+      "presentation": {
+        "expected": "discontinued operations",
+        "got": "Historical Sandisk (Flash) results reported as discontinued operations for all periods prior to the Separation",
+        "ok": true,
+        "rule": "expected 'discontinued operations' (text: containment match, review if borderline)"
+      },
+      "remaining_segment": {
+        "expected": "HDD",
+        "got": "HDD",
+        "ok": true,
+        "rule": "expected 'HDD' (text: containment match, review if borderline)"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000026/wdc-20250328.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000026/wdc-20250328.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000026/wdc-20250328.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [],
+    "prior_error_propagation": [],
+    "hops": 1,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-WDC-002",
+    "status": "answered",
+    "fields": {
+      "revenue": {
+        "expected": "9520",
+        "got": 9520,
+        "ok": true,
+        "rule": "expected 9520 ±0"
+      },
+      "continuing_income": {
+        "expected": "1643",
+        "got": 1643,
+        "ok": true,
+        "rule": "expected 1643 ±0"
+      },
+      "total_net_income": {
+        "expected": "1889",
+        "got": 1889,
+        "ok": true,
+        "rule": "expected 1889 ±0"
+      },
+      "scope_confirmed": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.5,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.5,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000026/wdc-20250328.htm",
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000038/wdc-20250627.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000038/wdc-20250627.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000026/wdc-20250328.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000038/wdc-20250627.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [],
+    "prior_error_propagation": [],
+    "hops": 1,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-WDC-003",
+    "status": "answered",
+    "fields": {
+      "discontinued_income": {
+        "expected": "246.000",
+        "got": 246,
+        "ok": true,
+        "rule": "expected 246.000 ±0.001"
+      },
+      "discontinued_share_pct": {
+        "expected": "13.02",
+        "got": 13.02,
+        "ok": true,
+        "rule": "expected 13.02 ±0.01"
+      },
+      "annual_continuing_margin": {
+        "expected": "17.26",
+        "got": 17.26,
+        "ok": true,
+        "rule": "expected 17.26 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000038/wdc-20250627.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000038/wdc-20250627.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000038/wdc-20250627.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "discontinued_income",
+        "ok": true
+      },
+      {
+        "field": "discontinued_share_pct",
+        "ok": true
+      },
+      {
+        "field": "annual_continuing_margin",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 2,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-WDC-004",
+    "status": "answered",
+    "fields": {
+      "q3_revenue": {
+        "expected": "2294",
+        "got": 2294,
+        "ok": true,
+        "rule": "expected 2294 ±0"
+      },
+      "q3_continuing_income": {
+        "expected": "772",
+        "got": 772,
+        "ok": true,
+        "rule": "expected 772 ±0"
+      },
+      "q3_margin": {
+        "expected": "33.65",
+        "got": 33.65,
+        "ok": true,
+        "rule": "expected 33.65 ±0.01"
+      },
+      "vs_annual_pp": {
+        "expected": "16.39",
+        "got": 16.39,
+        "ok": true,
+        "rule": "expected 16.39 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.5,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.5,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000026/wdc-20250328.htm",
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000038/wdc-20250627.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000026/wdc-20250328.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000038/wdc-20250627.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000026/wdc-20250328.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "q3_margin",
+        "ok": true
+      },
+      {
+        "field": "vs_annual_pp",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-WDC-005",
+    "status": "answered",
+    "fields": {
+      "q4_revenue": {
+        "expected": "2605",
+        "got": 2605,
+        "ok": true,
+        "rule": "expected 2605 ±0"
+      },
+      "q4_income": {
+        "expected": "252",
+        "got": 252,
+        "ok": true,
+        "rule": "expected 252 ±0"
+      },
+      "q4_margin": {
+        "expected": "9.67",
+        "got": 9.67,
+        "ok": true,
+        "rule": "expected 9.67 ±0.01"
+      },
+      "change_pp": {
+        "expected": "-23.98",
+        "got": -23.98,
+        "ok": true,
+        "rule": "expected -23.98 ±0.01"
+      },
+      "improved": {
+        "expected": false,
+        "got": false,
+        "ok": true,
+        "rule": "expected False"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.5,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.5,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000026/wdc-20250328.htm",
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000030/a4ex991-pressreleaseq425.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000030/a4ex991-pressreleaseq425.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000026/wdc-20250328.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000030/a4ex991-pressreleaseq425.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "q4_margin",
+        "ok": true
+      },
+      {
+        "field": "change_pp",
+        "ok": true
+      },
+      {
+        "field": "improved",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 4,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  }
+]
