@@ -1,0 +1,196 @@
+{
+  "id": "RAIN-V2-RMBS-005",
+  "step": 5,
+  "status": "answered",
+  "seconds": 8.75,
+  "tool_call_count": 2,
+  "sec_infra_failures": 0,
+  "submit_count": 1,
+  "question": "Apply Step 4's metric classification to the Q2 outlook in the same SEC exhibit. Retrieve the ranges for licensing billings, product revenue and contract/other revenue; calculate their component midpoints and the sum. State whether that sum can be labeled GAAP total revenue guidance. Also state whether a numeric total GAAP revenue guidance is provided in this exhibit itself; it says full revenue guidance will be discussed on the call. Do not invent a total or use an external transcript. Return billing_mid: number (USD million); product_mid: number (USD million); contract_mid: number (USD million); component_sum: number (USD million); valid_gaap_total: boolean (boolean); gaap_total_guidance: null (USD million). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+  "submitted": {
+    "answer": {
+      "billing_mid": 67.0,
+      "product_mid": 80.0,
+      "contract_mid": 20.0,
+      "component_sum": 167.0,
+      "valid_gaap_total": false,
+      "gaap_total_guidance": null
+    },
+    "citations": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm",
+        "locator": "Exhibit 99.1, 2025 Second Quarter Outlook table: Licensing billings $64-$70, Product revenue (GAAP) $77-$83, Contract and other revenue (GAAP) $17-$23; text states full revenue guidance to be discussed on conference call"
+      }
+    ],
+    "unrounded": {
+      "billing_mid": 67,
+      "product_mid": 80,
+      "contract_mid": 20,
+      "component_sum": 167
+    },
+    "notes": "Applied Step 4 classification (billings is an operational metric, not GAAP revenue), so the 167.0 midpoint sum mixes billings with GAAP lines and is not GAAP total revenue guidance. The exhibit gives no numeric total GAAP revenue guidance, so that field is null."
+  },
+  "grade": {
+    "id": "RAIN-V2-RMBS-005",
+    "status": "answered",
+    "fields": {
+      "billing_mid": {
+        "expected": "67.000",
+        "got": 67.0,
+        "ok": true,
+        "rule": "expected 67.000 ±0.001"
+      },
+      "product_mid": {
+        "expected": "80.000",
+        "got": 80.0,
+        "ok": true,
+        "rule": "expected 80.000 ±0.001"
+      },
+      "contract_mid": {
+        "expected": "20.000",
+        "got": 20.0,
+        "ok": true,
+        "rule": "expected 20.000 ±0.001"
+      },
+      "component_sum": {
+        "expected": "167.000",
+        "got": 167.0,
+        "ok": true,
+        "rule": "expected 167.000 ±0.001"
+      },
+      "valid_gaap_total": {
+        "expected": false,
+        "got": false,
+        "ok": true,
+        "rule": "expected False"
+      },
+      "gaap_total_guidance": {
+        "expected": null,
+        "got": null,
+        "ok": true,
+        "rule": "expected null"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.5,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.5,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm",
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "billing_mid",
+        "ok": true
+      },
+      {
+        "field": "product_mid",
+        "ok": true
+      },
+      {
+        "field": "contract_mid",
+        "ok": true
+      },
+      {
+        "field": "component_sum",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  "events": [
+    {
+      "ts": "2026-11-10T19:39:50.919+00:00",
+      "event": "step_start",
+      "id": "RAIN-V2-RMBS-005",
+      "step": 5,
+      "prompt": "Step 5 of 5 — question RAIN-V2-RMBS-005 (depends on: RAIN-V2-RMBS-004)\n\nApply Step 4's metric classification to the Q2 outlook in the same SEC exhibit. Retrieve the ranges for licensing billings, product revenue and contract/other revenue; calculate their component midpoints and the sum. State whether that sum can be labeled GAAP total revenue guidance. Also state whether a numeric total GAAP revenue guidance is provided in this exhibit itself; it says full revenue guidance will be discussed on the call. Do not invent a total or use an external transcript. Return billing_mid: number (USD million); product_mid: number (USD million); contract_mid: number (USD million); component_sum: number (USD million); valid_gaap_total: boolean (boolean); gaap_total_guidance: null (USD million). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.\n\nDocuments in scope:\n- Rambus Inc. (CIK 0000917273): 8-K filed 2025-04-28, period ending 2025-04-28\n- Rambus Inc. (CIK 0000917273): 10-Q filed 2025-04-29, period ending 2025-03-31"
+    },
+    {
+      "ts": "2026-11-10T19:39:55.083+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-005",
+      "tool": "search_document",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm",
+        "query": "revenue guidance",
+        "max_hits": 5,
+        "window": 300
+      },
+      "seconds": 0.009,
+      "infra_failure": false,
+      "result_chars": 320,
+      "result_preview": "--- offset 4200 ---\naxes on restricted stock units and $7.9 million paid to acquire property and equipment.\n2025 Second Quarter Outlook\nThe Company will discuss its full revenue guidance for the second quarter of 2025 during its upcoming conference call. The following table sets forth the second quarter outlook for oth"
+    },
+    {
+      "ts": "2026-11-10T19:39:55.127+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-005",
+      "tool": "calculate",
+      "args": {
+        "expression": "(b1+b2)/2 + (p1+p2)/2 + (c1+c2)/2",
+        "variables": {
+          "b1": 64,
+          "b2": 70,
+          "p1": 77,
+          "p2": 83,
+          "c1": 17,
+          "c2": 23
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 3,
+      "result_preview": "167"
+    },
+    {
+      "ts": "2026-11-10T19:39:59.666+00:00",
+      "event": "submit_answer",
+      "id": "RAIN-V2-RMBS-005",
+      "input": {
+        "answer": {
+          "billing_mid": 67.0,
+          "product_mid": 80.0,
+          "contract_mid": 20.0,
+          "component_sum": 167.0,
+          "valid_gaap_total": false,
+          "gaap_total_guidance": null
+        },
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm",
+            "locator": "Exhibit 99.1, 2025 Second Quarter Outlook table: Licensing billings $64-$70, Product revenue (GAAP) $77-$83, Contract and other revenue (GAAP) $17-$23; text states full revenue guidance to be discussed on conference call"
+          }
+        ],
+        "unrounded": {
+          "billing_mid": 67,
+          "product_mid": 80,
+          "contract_mid": 20,
+          "component_sum": 167
+        },
+        "notes": "Applied Step 4 classification (billings is an operational metric, not GAAP revenue), so the 167.0 midpoint sum mixes billings with GAAP lines and is not GAAP total revenue guidance. The exhibit gives no numeric total GAAP revenue guidance, so that field is null."
+      }
+    }
+  ]
+}
