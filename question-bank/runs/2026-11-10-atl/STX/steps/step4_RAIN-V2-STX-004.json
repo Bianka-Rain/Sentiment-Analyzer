@@ -1,0 +1,210 @@
+{
+  "id": "RAIN-V2-STX-004",
+  "step": 4,
+  "status": "answered",
+  "seconds": 8.22,
+  "tool_call_count": 3,
+  "sec_infra_failures": 0,
+  "submit_count": 1,
+  "question": "Use Step 3's hypothetical annual dividend budget and Step 1's realized FCF. Assume FCF falls 15%, with no dividend-rate or share-count change. Calculate stressed FCF, stressed dividend coverage and cash left after dividends. Return whether coverage meets my minimum 1.20 times rule. Return stressed_fcf: number (USD million); stressed_coverage: number (times); residual: number (USD million); passes: boolean (boolean). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+  "submitted": {
+    "answer": {
+      "stressed_fcf": 695.3,
+      "stressed_coverage": 1.13,
+      "residual": 81.86,
+      "passes": false
+    },
+    "citations": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm",
+        "locator": "FY2025 10-K Consolidated Statements of Cash Flows: OCF 1,083 (XBRL f-243) and capex (265) (XBRL f-246), basis of Step 1 FCF"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+        "locator": "8-K 2025-07-29 Exhibit 99.1: $0.72 quarterly dividend and 213 million shares, basis of Step 3 budget"
+      }
+    ],
+    "unrounded": {
+      "stressed_fcf": 695.3,
+      "stressed_coverage": 1.13344418362024,
+      "residual": 81.86,
+      "fcf": 818,
+      "annual_dividend_budget": 613.44
+    },
+    "notes": "Reused Step 1 FCF 818 and Step 3 hypothetical budget 613.44. Stressed FCF = 818 x 0.85 = 695.3; coverage = 695.3/613.44 = 1.1334 < 1.20 so fails; residual = 695.3 - 613.44 = 81.86."
+  },
+  "grade": {
+    "id": "RAIN-V2-STX-004",
+    "status": "answered",
+    "fields": {
+      "stressed_fcf": {
+        "expected": "695.300",
+        "got": 695.3,
+        "ok": true,
+        "rule": "expected 695.300 ±0.001"
+      },
+      "stressed_coverage": {
+        "expected": "1.13",
+        "got": 1.13,
+        "ok": true,
+        "rule": "expected 1.13 ±0.01"
+      },
+      "residual": {
+        "expected": "81.860",
+        "got": 81.86,
+        "ok": true,
+        "rule": "expected 81.860 ±0.001"
+      },
+      "passes": {
+        "expected": false,
+        "got": false,
+        "ok": true,
+        "rule": "expected False"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.667,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.667,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm"
+      ],
+      "missing_new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stx-20250729.htm"
+      ],
+      "score_if_only_new_sources_required": 0.667
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "stressed_fcf",
+        "ok": true
+      },
+      {
+        "field": "stressed_coverage",
+        "ok": true
+      },
+      {
+        "field": "residual",
+        "ok": true
+      },
+      {
+        "field": "passes",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  "events": [
+    {
+      "ts": "2026-11-10T19:39:40.768+00:00",
+      "event": "step_start",
+      "id": "RAIN-V2-STX-004",
+      "step": 4,
+      "prompt": "Step 4 of 5 — question RAIN-V2-STX-004 (depends on: RAIN-V2-STX-001, RAIN-V2-STX-003)\n\nUse Step 3's hypothetical annual dividend budget and Step 1's realized FCF. Assume FCF falls 15%, with no dividend-rate or share-count change. Calculate stressed FCF, stressed dividend coverage and cash left after dividends. Return whether coverage meets my minimum 1.20 times rule. Return stressed_fcf: number (USD million); stressed_coverage: number (times); residual: number (USD million); passes: boolean (boolean). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.\n\nDocuments in scope:\n- Seagate Technology Holdings plc (CIK 0001137789): 10-K filed 2025-08-01, period ending 2025-06-27\n- Seagate Technology Holdings plc (CIK 0001137789): 8-K filed 2025-07-29, period ending 2025-07-29"
+    },
+    {
+      "ts": "2026-11-10T19:39:43.107+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-STX-004",
+      "tool": "calculate",
+      "args": {
+        "expression": "f*0.85",
+        "variables": {
+          "f": 818,
+          "b": 613.44
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 5,
+      "result_preview": "695.3"
+    },
+    {
+      "ts": "2026-11-10T19:39:43.157+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-STX-004",
+      "tool": "calculate",
+      "args": {
+        "expression": "f*0.85/b",
+        "variables": {
+          "f": 818,
+          "b": 613.44
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 41,
+      "result_preview": "1.133444183620239958268127282211789254043"
+    },
+    {
+      "ts": "2026-11-10T19:39:43.204+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-STX-004",
+      "tool": "calculate",
+      "args": {
+        "expression": "f*0.85-b",
+        "variables": {
+          "f": 818,
+          "b": 613.44
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 5,
+      "result_preview": "81.86"
+    },
+    {
+      "ts": "2026-11-10T19:39:48.984+00:00",
+      "event": "submit_answer",
+      "id": "RAIN-V2-STX-004",
+      "input": {
+        "answer": {
+          "stressed_fcf": 695.3,
+          "stressed_coverage": 1.13,
+          "residual": 81.86,
+          "passes": false
+        },
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000157/stx-20250627.htm",
+            "locator": "FY2025 10-K Consolidated Statements of Cash Flows: OCF 1,083 (XBRL f-243) and capex (265) (XBRL f-246), basis of Step 1 FCF"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm",
+            "locator": "8-K 2025-07-29 Exhibit 99.1: $0.72 quarterly dividend and 213 million shares, basis of Step 3 budget"
+          }
+        ],
+        "unrounded": {
+          "stressed_fcf": 695.3,
+          "stressed_coverage": 1.13344418362024,
+          "residual": 81.86,
+          "fcf": 818,
+          "annual_dividend_budget": 613.44
+        },
+        "notes": "Reused Step 1 FCF 818 and Step 3 hypothetical budget 613.44. Stressed FCF = 818 x 0.85 = 695.3; coverage = 695.3/613.44 = 1.1334 < 1.20 so fails; residual = 695.3 - 613.44 = 81.86."
+      }
+    }
+  ]
+}
