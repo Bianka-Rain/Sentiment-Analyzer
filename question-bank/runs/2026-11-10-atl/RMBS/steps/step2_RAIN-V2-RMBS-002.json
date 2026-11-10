@@ -1,0 +1,308 @@
+{
+  "id": "RAIN-V2-RMBS-002",
+  "step": 2,
+  "status": "answered",
+  "seconds": 12.24,
+  "tool_call_count": 6,
+  "sec_infra_failures": 0,
+  "submit_count": 1,
+  "question": "Using Step 1, calculate dollar changes in product, royalty and contract revenue and reconcile their sum to the total revenue increase. Calculate total and royalty revenue growth rates. Retain the royalty growth rate for comparison with billings. Return product_change: number (USD million); royalty_change: number (USD million); contract_change: number (USD million); bridge_difference: number (USD million); total_growth: number (percent); royalty_growth: number (percent). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+  "submitted": {
+    "answer": {
+      "product_change": 25.949,
+      "royalty_change": 26.499,
+      "contract_change": -3.655,
+      "bridge_difference": 0,
+      "total_growth": 41.4,
+      "royalty_growth": 55.82
+    },
+    "citations": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm",
+        "locator": "Condensed Consolidated Statements of Income (Unaudited), three months ended March 31, 2025 vs 2024; XBRL facts f-115 to f-122"
+      }
+    ],
+    "unrounded": {
+      "product_change": 25.949,
+      "royalty_change": 26.499,
+      "contract_change": -3.655,
+      "bridge_difference": 0,
+      "total_change": 48.793,
+      "total_growth": 41.395254133756396,
+      "royalty_growth": 55.81556997219648
+    },
+    "notes": "Reused Step 1 unrounded USD-million amounts. Changes are Q1 2025 minus Q1 2024; bridge_difference = sum of component changes minus total change (48.793) = 0; growth = change / Q1 2024 x 100."
+  },
+  "grade": {
+    "id": "RAIN-V2-RMBS-002",
+    "status": "answered",
+    "fields": {
+      "product_change": {
+        "expected": "25.949",
+        "got": 25.949,
+        "ok": true,
+        "rule": "expected 25.949 ±0.001"
+      },
+      "royalty_change": {
+        "expected": "26.499",
+        "got": 26.499,
+        "ok": true,
+        "rule": "expected 26.499 ±0.001"
+      },
+      "contract_change": {
+        "expected": "-3.655",
+        "got": -3.655,
+        "ok": true,
+        "rule": "expected -3.655 ±0.001"
+      },
+      "bridge_difference": {
+        "expected": "0.000",
+        "got": 0,
+        "ok": true,
+        "rule": "expected 0.000 ±0.001"
+      },
+      "total_growth": {
+        "expected": "41.40",
+        "got": 41.4,
+        "ok": true,
+        "rule": "expected 41.40 ±0.01"
+      },
+      "royalty_growth": {
+        "expected": "55.82",
+        "got": 55.82,
+        "ok": true,
+        "rule": "expected 55.82 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "product_change",
+        "ok": true
+      },
+      {
+        "field": "royalty_change",
+        "ok": true
+      },
+      {
+        "field": "contract_change",
+        "ok": true
+      },
+      {
+        "field": "bridge_difference",
+        "ok": true
+      },
+      {
+        "field": "total_growth",
+        "ok": true
+      },
+      {
+        "field": "royalty_growth",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  "events": [
+    {
+      "ts": "2026-11-10T19:39:16.937+00:00",
+      "event": "step_start",
+      "id": "RAIN-V2-RMBS-002",
+      "step": 2,
+      "prompt": "Step 2 of 5 — question RAIN-V2-RMBS-002 (depends on: RAIN-V2-RMBS-001)\n\nUsing Step 1, calculate dollar changes in product, royalty and contract revenue and reconcile their sum to the total revenue increase. Calculate total and royalty revenue growth rates. Retain the royalty growth rate for comparison with billings. Return product_change: number (USD million); royalty_change: number (USD million); contract_change: number (USD million); bridge_difference: number (USD million); total_growth: number (percent); royalty_growth: number (percent). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.\n\nDocuments in scope:\n- Rambus Inc. (CIK 0000917273): 10-Q filed 2025-04-29, period ending 2025-03-31"
+    },
+    {
+      "ts": "2026-11-10T19:39:23.496+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-002",
+      "tool": "calculate",
+      "args": {
+        "expression": "p25-p24",
+        "variables": {
+          "p25": 76.309,
+          "r25": 73.975,
+          "c25": 16.38,
+          "t25": 166.664,
+          "p24": 50.36,
+          "r24": 47.476,
+          "c24": 20.035,
+          "t24": 117.871
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 6,
+      "result_preview": "25.949"
+    },
+    {
+      "ts": "2026-11-10T19:39:23.540+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-002",
+      "tool": "calculate",
+      "args": {
+        "expression": "r25-r24",
+        "variables": {
+          "p25": 76.309,
+          "r25": 73.975,
+          "c25": 16.38,
+          "t25": 166.664,
+          "p24": 50.36,
+          "r24": 47.476,
+          "c24": 20.035,
+          "t24": 117.871
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 6,
+      "result_preview": "26.499"
+    },
+    {
+      "ts": "2026-11-10T19:39:23.584+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-002",
+      "tool": "calculate",
+      "args": {
+        "expression": "c25-c24",
+        "variables": {
+          "p25": 76.309,
+          "r25": 73.975,
+          "c25": 16.38,
+          "t25": 166.664,
+          "p24": 50.36,
+          "r24": 47.476,
+          "c24": 20.035,
+          "t24": 117.871
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 6,
+      "result_preview": "-3.655"
+    },
+    {
+      "ts": "2026-11-10T19:39:23.627+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-002",
+      "tool": "calculate",
+      "args": {
+        "expression": "(p25-p24)+(r25-r24)+(c25-c24)-(t25-t24)",
+        "variables": {
+          "p25": 76.309,
+          "r25": 73.975,
+          "c25": 16.38,
+          "t25": 166.664,
+          "p24": 50.36,
+          "r24": 47.476,
+          "c24": 20.035,
+          "t24": 117.871
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 1,
+      "result_preview": "0"
+    },
+    {
+      "ts": "2026-11-10T19:39:23.670+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-002",
+      "tool": "calculate",
+      "args": {
+        "expression": "(t25-t24)/t24*100",
+        "variables": {
+          "p25": 76.309,
+          "r25": 73.975,
+          "c25": 16.38,
+          "t25": 166.664,
+          "p24": 50.36,
+          "r24": 47.476,
+          "c24": 20.035,
+          "t24": 117.871
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 41,
+      "result_preview": "41.39525413375639470268344206802351723494"
+    },
+    {
+      "ts": "2026-11-10T19:39:23.721+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-RMBS-002",
+      "tool": "calculate",
+      "args": {
+        "expression": "(r25-r24)/r24*100",
+        "variables": {
+          "p25": 76.309,
+          "r25": 73.975,
+          "c25": 16.38,
+          "t25": 166.664,
+          "p24": 50.36,
+          "r24": 47.476,
+          "c24": 20.035,
+          "t24": 117.871
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 41,
+      "result_preview": "55.81556997219647822057460611677479147359"
+    },
+    {
+      "ts": "2026-11-10T19:39:29.177+00:00",
+      "event": "submit_answer",
+      "id": "RAIN-V2-RMBS-002",
+      "input": {
+        "answer": {
+          "product_change": 25.949,
+          "royalty_change": 26.499,
+          "contract_change": -3.655,
+          "bridge_difference": 0,
+          "total_growth": 41.4,
+          "royalty_growth": 55.82
+        },
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm",
+            "locator": "Condensed Consolidated Statements of Income (Unaudited), three months ended March 31, 2025 vs 2024; XBRL facts f-115 to f-122"
+          }
+        ],
+        "unrounded": {
+          "product_change": 25.949,
+          "royalty_change": 26.499,
+          "contract_change": -3.655,
+          "bridge_difference": 0,
+          "total_change": 48.793,
+          "total_growth": 41.395254133756396,
+          "royalty_growth": 55.81556997219648
+        },
+        "notes": "Reused Step 1 unrounded USD-million amounts. Changes are Q1 2025 minus Q1 2024; bridge_difference = sum of component changes minus total change (48.793) = 0; growth = change / Q1 2024 x 100."
+      }
+    }
+  ]
+}
