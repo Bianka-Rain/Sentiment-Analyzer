@@ -1,0 +1,295 @@
+{
+  "id": "RAIN-V2-MRAM-002",
+  "step": 2,
+  "status": "answered",
+  "seconds": 16.25,
+  "tool_call_count": 8,
+  "sec_infra_failures": 0,
+  "submit_count": 1,
+  "question": "Using Step 1's annual growth and gross-margin benchmarks, retrieve Q1 2025 revenue, Q1 2024 revenue and Q1 2025 cost of goods sold from the 10-Q filed April 30, 2025. Calculate quarterly revenue growth and gross margin; report whether revenue growth improved relative to the prior annual rate and the gross-margin difference from the annual benchmark. Return q1_revenue: number (USD million); q1_growth: number (percent); q1_gm: number (percent); growth_rate_improved: boolean (boolean); margin_change: number (percentage points). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+  "submitted": {
+    "answer": {
+      "q1_revenue": 13.138,
+      "q1_growth": -8.95,
+      "q1_gm": 51.4,
+      "growth_rate_improved": true,
+      "margin_change": -0.43
+    },
+    "citations": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm",
+        "locator": "Statements of Operations and Comprehensive Loss (unaudited, in thousands), three months ended March 31: Total revenue 13,138 / 14,430 (XBRL Tc_FjkhCA801EamRv_YKiOc5Q_5_3, Tc_9Rl43mlP402SatF1CJK0Iw_5_6); Total cost of sales 6,385 (XBRL Tc_jUdZLhJn60WRJ6wGT-FWBA_8_3)"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+        "locator": "Step 1 benchmarks from Statements of Income and Comprehensive Income"
+      }
+    ],
+    "unrounded": {
+      "q1_revenue": 13.138,
+      "q1_revenue_prior": 14.43,
+      "q1_cogs": 6.385,
+      "q1_growth": -8.953568953568954,
+      "q1_gm": 51.40051758258487,
+      "margin_change": -0.43472705056460986
+    },
+    "notes": "Reused Step 1 unrounded annual growth (-20.9566...%) and annual GM (51.8352...%). Q1 growth -8.95% is less negative than -20.96% so improved; margin_change = Q1 GM minus FY2024 GM, both unrounded."
+  },
+  "grade": {
+    "id": "RAIN-V2-MRAM-002",
+    "status": "answered",
+    "fields": {
+      "q1_revenue": {
+        "expected": "13.138",
+        "got": 13.138,
+        "ok": true,
+        "rule": "expected 13.138 ±0"
+      },
+      "q1_growth": {
+        "expected": "-8.95",
+        "got": -8.95,
+        "ok": true,
+        "rule": "expected -8.95 ±0.01"
+      },
+      "q1_gm": {
+        "expected": "51.40",
+        "got": 51.4,
+        "ok": true,
+        "rule": "expected 51.40 ±0.01"
+      },
+      "growth_rate_improved": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      },
+      "margin_change": {
+        "expected": "-0.43",
+        "got": -0.43,
+        "ok": true,
+        "rule": "expected -0.43 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "q1_growth",
+        "ok": true
+      },
+      {
+        "field": "q1_gm",
+        "ok": true
+      },
+      {
+        "field": "growth_rate_improved",
+        "ok": true
+      },
+      {
+        "field": "margin_change",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 4,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  "events": [
+    {
+      "ts": "2026-11-10T19:39:32.739+00:00",
+      "event": "step_start",
+      "id": "RAIN-V2-MRAM-002",
+      "step": 2,
+      "prompt": "Step 2 of 5 — question RAIN-V2-MRAM-002 (depends on: RAIN-V2-MRAM-001)\n\nUsing Step 1's annual growth and gross-margin benchmarks, retrieve Q1 2025 revenue, Q1 2024 revenue and Q1 2025 cost of goods sold from the 10-Q filed April 30, 2025. Calculate quarterly revenue growth and gross margin; report whether revenue growth improved relative to the prior annual rate and the gross-margin difference from the annual benchmark. Return q1_revenue: number (USD million); q1_growth: number (percent); q1_gm: number (percent); growth_rate_improved: boolean (boolean); margin_change: number (percentage points). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.\n\nDocuments in scope:\n- Everspin Technologies, Inc. (CIK 0001438423): 10-Q filed 2025-04-30, period ending 2025-03-31\n- Everspin Technologies, Inc. (CIK 0001438423): 10-K filed 2025-02-27, period ending 2024-12-31"
+    },
+    {
+      "ts": "2026-11-10T19:39:34.813+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-002",
+      "tool": "edgar_list_filings",
+      "args": {
+        "cik": "0001438423",
+        "form": "10-Q",
+        "filed_from": "2025-04-30",
+        "filed_to": "2025-04-30"
+      },
+      "seconds": 0.003,
+      "infra_failure": false,
+      "result_chars": 320,
+      "result_preview": "{\n\"company\": \"EVERSPIN TECHNOLOGIES INC.\",\n\"filings\": [\n{\n\"form\": \"10-Q\",\n\"filingDate\": \"2025-04-30\",\n\"reportDate\": \"2025-03-31\",\n\"accessionNumber\": \"0001558370-25-006020\",\n\"primaryDocument\": \"mram-20250331x10q.htm\",\n\"url\": \"https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm\"\n}\n]\n}"
+    },
+    {
+      "ts": "2026-11-10T19:39:38.771+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-002",
+      "tool": "xbrl_facts",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm",
+        "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "include_dimensional": false,
+        "limit": 4
+      },
+      "seconds": 0.806,
+      "infra_failure": false,
+      "result_chars": 1452,
+      "result_preview": "{\n\"total_matches\": 10,\n\"facts\": [\n{\n\"id\": \"Tc_FjkhCA801EamRv_YKiOc5Q_5_3\",\n\"concept\": \"us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax\",\n\"context\": \"Duration_1_1_2025_To_3_31_2025_0pfAnY4koUqFn0HCqMlJTw\",\n\"text\": \"13,138\",\n\"scale\": \"3\",\n\"sign\": null,\n\"decimals\": \"-3\",\n\"unit\": \"Unit_Standard_USD_6Zepov3-QUah6NgGBLodzA\",\n\"numeric\": true,\n\"period\": \"2025-01-01..2025-03-31\"\n},\n{\n\"id\": \"Tc_9Rl43mlP402SatF1CJK0Iw_5_6\",\n\"concept\": \"us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax\",\n\"context\": \"Duration_1_1_2024_To_3_31_2024_JblfxtK2E0uoAOgIwHp7ug\",\n\"text\": \"14,430\",\n\"scale\": \"3"
+    },
+    {
+      "ts": "2026-11-10T19:39:38.857+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-002",
+      "tool": "xbrl_facts",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm",
+        "concept": "CostOfGoodsAndServicesSold",
+        "include_dimensional": false,
+        "limit": 4
+      },
+      "seconds": 0.04,
+      "infra_failure": false,
+      "result_chars": 1393,
+      "result_preview": "{\n\"total_matches\": 4,\n\"facts\": [\n{\n\"id\": \"Tc_jUdZLhJn60WRJ6wGT-FWBA_8_3\",\n\"concept\": \"us-gaap:CostOfGoodsAndServicesSold\",\n\"context\": \"Duration_1_1_2025_To_3_31_2025_0pfAnY4koUqFn0HCqMlJTw\",\n\"text\": \"6,385\",\n\"scale\": \"3\",\n\"sign\": null,\n\"decimals\": \"-3\",\n\"unit\": \"Unit_Standard_USD_6Zepov3-QUah6NgGBLodzA\",\n\"numeric\": true,\n\"period\": \"2025-01-01..2025-03-31\"\n},\n{\n\"id\": \"Tc_-nK5dbQx70eIKZz3cr0KoQ_8_6\",\n\"concept\": \"us-gaap:CostOfGoodsAndServicesSold\",\n\"context\": \"Duration_1_1_2024_To_3_31_2024_JblfxtK2E0uoAOgIwHp7ug\",\n\"text\": \"6,270\",\n\"scale\": \"3\",\n\"sign\": null,\n\"decimals\": \"-3\",\n\"unit\": \"Unit_Stan"
+    },
+    {
+      "ts": "2026-11-10T19:39:38.943+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-002",
+      "tool": "xbrl_facts",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm",
+        "concept": "GrossProfit",
+        "include_dimensional": false,
+        "limit": 4
+      },
+      "seconds": 0.04,
+      "infra_failure": false,
+      "result_chars": 661,
+      "result_preview": "{\n\"total_matches\": 2,\n\"facts\": [\n{\n\"id\": \"Tc_MKYKxJ1mb0G7uJXI4uxz1w_9_3\",\n\"concept\": \"us-gaap:GrossProfit\",\n\"context\": \"Duration_1_1_2025_To_3_31_2025_0pfAnY4koUqFn0HCqMlJTw\",\n\"text\": \"6,753\",\n\"scale\": \"3\",\n\"sign\": null,\n\"decimals\": \"-3\",\n\"unit\": \"Unit_Standard_USD_6Zepov3-QUah6NgGBLodzA\",\n\"numeric\": true,\n\"period\": \"2025-01-01..2025-03-31\"\n},\n{\n\"id\": \"Tc_RnlCzy1LJEieFdwcPfZq_A_9_6\",\n\"concept\": \"us-gaap:GrossProfit\",\n\"context\": \"Duration_1_1_2024_To_3_31_2024_JblfxtK2E0uoAOgIwHp7ug\",\n\"text\": \"8,160\",\n\"scale\": \"3\",\n\"sign\": null,\n\"decimals\": \"-3\",\n\"unit\": \"Unit_Standard_USD_6Zepov3-QUah6NgGBLodz"
+    },
+    {
+      "ts": "2026-11-10T19:39:39.039+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-002",
+      "tool": "search_document",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm",
+        "query": "Total cost of sales",
+        "max_hits": 1,
+        "window": 700
+      },
+      "seconds": 0.052,
+      "infra_failure": false,
+      "result_chars": 720,
+      "result_preview": "--- offset 7063 ---\nept share and per share amounts)\n(Unaudited)\n​\n​\n​\n​\n​\n​\n​\n​\n​\n​\nThree Months Ended March 31,\n​\n2025\n2024\nProduct sales\n​\n$\n11,026\n​\n$\n10,860\nLicensing, royalty, patent, and other revenue\n​\n​\n2,112\n​\n3,570\nTotal revenue\n​\n13,138\n​\n14,430\nCost of product sales\n​\n​\n6,029\n​\n​\n6,002\nCost of licensing, royalty, patent, and other revenue\n​\n​\n356\n​\n​\n268\nTotal cost of sales\n​\n6,385\n​\n6,270\nGross profit\n​\n6,753\n​\n8,160\nOperating expenses:\n​\n​\nResearch and development\n​\n3,356\n​\n3,418\nGeneral and administrative\n​\n3,838\n​\n4,036\nSales and marketing\n​\n1,491\n​\n1,306\nTotal operating expen"
+    },
+    {
+      "ts": "2026-11-10T19:39:42.145+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-002",
+      "tool": "calculate",
+      "args": {
+        "expression": "(a-b)/b*100",
+        "variables": {
+          "a": 13.138,
+          "b": 14.43
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 42,
+      "result_preview": "-8.953568953568953568953568953568953568954"
+    },
+    {
+      "ts": "2026-11-10T19:39:42.190+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-002",
+      "tool": "calculate",
+      "args": {
+        "expression": "(a-c)/a*100",
+        "variables": {
+          "a": 13.138,
+          "c": 6.385
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 41,
+      "result_preview": "51.40051758258486832090120261835895874562"
+    },
+    {
+      "ts": "2026-11-10T19:39:42.234+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-002",
+      "tool": "calculate",
+      "args": {
+        "expression": "(a-c)/a*100 - (r-k)/r*100",
+        "variables": {
+          "a": 13.138,
+          "c": 6.385,
+          "r": 50.402,
+          "k": 24.276
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 41,
+      "result_preview": "-0.43472705056460987440850731378659103415"
+    },
+    {
+      "ts": "2026-11-10T19:39:48.988+00:00",
+      "event": "submit_answer",
+      "id": "RAIN-V2-MRAM-002",
+      "input": {
+        "answer": {
+          "q1_revenue": 13.138,
+          "q1_growth": -8.95,
+          "q1_gm": 51.4,
+          "growth_rate_improved": true,
+          "margin_change": -0.43
+        },
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm",
+            "locator": "Statements of Operations and Comprehensive Loss (unaudited, in thousands), three months ended March 31: Total revenue 13,138 / 14,430 (XBRL Tc_FjkhCA801EamRv_YKiOc5Q_5_3, Tc_9Rl43mlP402SatF1CJK0Iw_5_6); Total cost of sales 6,385 (XBRL Tc_jUdZLhJn60WRJ6wGT-FWBA_8_3)"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+            "locator": "Step 1 benchmarks from Statements of Income and Comprehensive Income"
+          }
+        ],
+        "unrounded": {
+          "q1_revenue": 13.138,
+          "q1_revenue_prior": 14.43,
+          "q1_cogs": 6.385,
+          "q1_growth": -8.953568953568954,
+          "q1_gm": 51.40051758258487,
+          "margin_change": -0.43472705056460986
+        },
+        "notes": "Reused Step 1 unrounded annual growth (-20.9566...%) and annual GM (51.8352...%). Q1 growth -8.95% is less negative than -20.96% so improved; margin_change = Q1 GM minus FY2024 GM, both unrounded."
+      }
+    }
+  ]
+}
