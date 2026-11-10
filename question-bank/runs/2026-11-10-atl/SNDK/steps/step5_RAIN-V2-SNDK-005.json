@@ -1,0 +1,155 @@
+{
+  "id": "RAIN-V2-SNDK-005",
+  "step": 5,
+  "status": "answered",
+  "seconds": 6.61,
+  "tool_call_count": 1,
+  "sec_infra_failures": 0,
+  "submit_count": 1,
+  "question": "Finish the user's check. My review rule requires numeric positive GAAP EPS guidance if Step 4 shows more than 90% of the operating-profit improvement is bridged by a smaller goodwill charge. Retrieve FY2026 Q1 GAAP EPS guidance and the non-GAAP EPS range from the August 14 release. Return whether the 90% condition is triggered and whether this release confirms the required GAAP turnaround. Preserve explicit N/A as null, not zero; do not substitute the non-GAAP range. Return adjustment_condition: boolean (boolean); gaap_guidance: null (USD per diluted share); non_gaap_low: number (USD per diluted share); non_gaap_high: number (USD per diluted share); required_confirmation_available: boolean (boolean). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+  "submitted": {
+    "answer": {
+      "adjustment_condition": true,
+      "gaap_guidance": null,
+      "non_gaap_low": 0.7,
+      "non_gaap_high": 0.9,
+      "required_confirmation_available": false
+    },
+    "citations": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/2023554/000119312525180782/d926236dex991.htm",
+        "locator": "Exhibit 99.1, Business Outlook for Fiscal First Quarter of 2026 table: Diluted earnings (loss) per share GAAP N/A, Non-GAAP $0.70 - $0.90"
+      }
+    ],
+    "unrounded": {
+      "charge_reduction_share_from_step4": 96.36650868878357,
+      "non_gaap_low": 0.7,
+      "non_gaap_high": 0.9
+    },
+    "notes": "Reused Step 4 charge_reduction_share 96.3665... percent, which exceeds 90 so the condition is triggered. GAAP EPS guidance is explicitly N/A in the EX-99.1 outlook table, so no numeric positive GAAP EPS guidance exists and the required confirmation is not available; the non-GAAP range was not substituted."
+  },
+  "grade": {
+    "id": "RAIN-V2-SNDK-005",
+    "status": "answered",
+    "fields": {
+      "adjustment_condition": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      },
+      "gaap_guidance": {
+        "expected": null,
+        "got": null,
+        "ok": true,
+        "rule": "expected null"
+      },
+      "non_gaap_low": {
+        "expected": "0.70",
+        "got": 0.7,
+        "ok": true,
+        "rule": "expected 0.70 ±0"
+      },
+      "non_gaap_high": {
+        "expected": "0.90",
+        "got": 0.9,
+        "ok": true,
+        "rule": "expected 0.90 ±0"
+      },
+      "required_confirmation_available": {
+        "expected": false,
+        "got": false,
+        "ok": true,
+        "rule": "expected False"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.333,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.333,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000119312525180782/d926236dex991.htm",
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm",
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000034/sndk-20250627.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000119312525180782/d926236dex991.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm",
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000034/sndk-20250627.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000119312525180782/d926236dex991.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "adjustment_condition",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  "events": [
+    {
+      "ts": "2026-11-10T19:39:48.430+00:00",
+      "event": "step_start",
+      "id": "RAIN-V2-SNDK-005",
+      "step": 5,
+      "prompt": "Step 5 of 5 — question RAIN-V2-SNDK-005 (depends on: RAIN-V2-SNDK-004)\n\nFinish the user's check. My review rule requires numeric positive GAAP EPS guidance if Step 4 shows more than 90% of the operating-profit improvement is bridged by a smaller goodwill charge. Retrieve FY2026 Q1 GAAP EPS guidance and the non-GAAP EPS range from the August 14 release. Return whether the 90% condition is triggered and whether this release confirms the required GAAP turnaround. Preserve explicit N/A as null, not zero; do not substitute the non-GAAP range. Return adjustment_condition: boolean (boolean); gaap_guidance: null (USD per diluted share); non_gaap_low: number (USD per diluted share); non_gaap_high: number (USD per diluted share); required_confirmation_available: boolean (boolean). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.\n\nDocuments in scope:\n- Sandisk Corporation (CIK 0002023554): 8-K filed 2025-08-14, period ending 2025-08-14\n- Sandisk Corporation (CIK 0002023554): 10-Q filed 2025-05-12, period ending 2025-03-28\n- Sandisk Corporation (CIK 0002023554): 10-K filed 2025-08-21, period ending 2025-06-27"
+    },
+    {
+      "ts": "2026-11-10T19:39:50.743+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-SNDK-005",
+      "tool": "search_document",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/2023554/000119312525180782/d926236dex991.htm",
+        "query": "Guidance",
+        "max_hits": 6,
+        "window": 1500
+      },
+      "seconds": 0.023,
+      "infra_failure": false,
+      "result_chars": 9123,
+      "result_preview": "--- offset 210 ---\nEX-99.1\n2\nd926236dex991.htm\nEX-99.1\nExhibit 99.1\nSandisk Reports Fiscal Fourth Quarter 2025 Financial Results\nNews Summary\n| •\nFiscal fourth quarter revenue was $1.90 billion, up 12% sequentially and above the guidance range.\n| •\nFiscal fourth quarter GAAP loss was $23 million ($0.16 diluted loss per share), and fourth quarter Non-GAAP diluted earnings per share (EPS) was $0.29.\n| •\nFiscal first quarter 2026 revenue expected to be in the range of $2.10 billion to $2.20 billion.\n| •\nFiscal first quarter 2026 Non-GAAP diluted earnings per share\nexpected to be in the range of $"
+    },
+    {
+      "ts": "2026-11-10T19:39:55.037+00:00",
+      "event": "submit_answer",
+      "id": "RAIN-V2-SNDK-005",
+      "input": {
+        "answer": {
+          "adjustment_condition": true,
+          "gaap_guidance": null,
+          "non_gaap_low": 0.7,
+          "non_gaap_high": 0.9,
+          "required_confirmation_available": false
+        },
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/2023554/000119312525180782/d926236dex991.htm",
+            "locator": "Exhibit 99.1, Business Outlook for Fiscal First Quarter of 2026 table: Diluted earnings (loss) per share GAAP N/A, Non-GAAP $0.70 - $0.90"
+          }
+        ],
+        "unrounded": {
+          "charge_reduction_share_from_step4": 96.36650868878357,
+          "non_gaap_low": 0.7,
+          "non_gaap_high": 0.9
+        },
+        "notes": "Reused Step 4 charge_reduction_share 96.3665... percent, which exceeds 90 so the condition is triggered. GAAP EPS guidance is explicitly N/A in the EX-99.1 outlook table, so no numeric positive GAAP EPS guidance exists and the required confirmation is not available; the non-GAAP range was not substituted."
+      }
+    }
+  ]
+}
