@@ -1,0 +1,208 @@
+{
+  "id": "RAIN-V2-SNDK-004",
+  "step": 4,
+  "status": "answered",
+  "seconds": 14.21,
+  "tool_call_count": 4,
+  "sec_infra_failures": 0,
+  "submit_count": 1,
+  "question": "Use Step 3's reported operating improvement and Step 2's Q3 impairment. In the FY2025 10-K filed August 21, 2025 and the Q3 10-Q, retrieve full-year and nine-month goodwill impairment. Derive Q4 impairment by subtraction, then compute the reduction in the goodwill charge from Q3 to Q4 as a percentage of the reported operating improvement. This is an arithmetic bridge, not a causal attribution of every other cost. Return q4_impairment: number (USD million); charge_reduction: number (USD million); charge_reduction_share: number (percent). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+  "submitted": {
+    "answer": {
+      "q4_impairment": 0,
+      "charge_reduction": 1830,
+      "charge_reduction_share": 96.37
+    },
+    "citations": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000034/sndk-20250627.htm",
+        "locator": "FY2025 10-K Consolidated Statements of Operations, fiscal year ended June 27, 2025: Goodwill impairment 1,830; XBRL us-gaap:GoodwillImpairmentLoss f-140"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm",
+        "locator": "Q3 10-Q Condensed Consolidated Statements of Operations, nine months ended March 28, 2025: Goodwill impairment 1,830; XBRL f-124 (three-month f-122 = 1,830)"
+      }
+    ],
+    "unrounded": {
+      "q4_impairment": 0,
+      "charge_reduction": 1830,
+      "charge_reduction_share": 96.36650868878357
+    },
+    "notes": "Q4 impairment = FY 1830 - 9M 1830 = 0; reduction = Step 2 Q3 impairment 1830 - 0 = 1830; share = 1830 / Step 3 reported improvement 1899 * 100 = 96.37 percent (arithmetic bridge only)."
+  },
+  "grade": {
+    "id": "RAIN-V2-SNDK-004",
+    "status": "answered",
+    "fields": {
+      "q4_impairment": {
+        "expected": "0.000",
+        "got": 0,
+        "ok": true,
+        "rule": "expected 0.000 ±0.001"
+      },
+      "charge_reduction": {
+        "expected": "1830.000",
+        "got": 1830,
+        "ok": true,
+        "rule": "expected 1830.000 ±0.001"
+      },
+      "charge_reduction_share": {
+        "expected": "96.37",
+        "got": 96.37,
+        "ok": true,
+        "rule": "expected 96.37 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.667,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.667,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000119312525180782/d926236dex991.htm",
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm",
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000034/sndk-20250627.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm",
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000034/sndk-20250627.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000119312525180782/d926236dex991.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm",
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000034/sndk-20250627.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "q4_impairment",
+        "ok": true
+      },
+      {
+        "field": "charge_reduction",
+        "ok": true
+      },
+      {
+        "field": "charge_reduction_share",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 4,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  "events": [
+    {
+      "ts": "2026-11-10T19:39:34.147+00:00",
+      "event": "step_start",
+      "id": "RAIN-V2-SNDK-004",
+      "step": 4,
+      "prompt": "Step 4 of 5 — question RAIN-V2-SNDK-004 (depends on: RAIN-V2-SNDK-002, RAIN-V2-SNDK-003)\n\nUse Step 3's reported operating improvement and Step 2's Q3 impairment. In the FY2025 10-K filed August 21, 2025 and the Q3 10-Q, retrieve full-year and nine-month goodwill impairment. Derive Q4 impairment by subtraction, then compute the reduction in the goodwill charge from Q3 to Q4 as a percentage of the reported operating improvement. This is an arithmetic bridge, not a causal attribution of every other cost. Return q4_impairment: number (USD million); charge_reduction: number (USD million); charge_reduction_share: number (percent). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.\n\nDocuments in scope:\n- Sandisk Corporation (CIK 0002023554): 10-K filed 2025-08-21, period ending 2025-06-27\n- Sandisk Corporation (CIK 0002023554): 10-Q filed 2025-05-12, period ending 2025-03-28\n- Sandisk Corporation (CIK 0002023554): 8-K filed 2025-08-14, period ending 2025-08-14"
+    },
+    {
+      "ts": "2026-11-10T19:39:36.230+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-SNDK-004",
+      "tool": "edgar_list_filings",
+      "args": {
+        "cik": "0002023554",
+        "form": "10-K",
+        "filed_from": "2025-08-01",
+        "filed_to": "2025-08-31"
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 298,
+      "result_preview": "{\n\"company\": \"Sandisk Corp\",\n\"filings\": [\n{\n\"form\": \"10-K\",\n\"filingDate\": \"2025-08-21\",\n\"reportDate\": \"2025-06-27\",\n\"accessionNumber\": \"0002023554-25-000034\",\n\"primaryDocument\": \"sndk-20250627.htm\",\n\"url\": \"https://www.sec.gov/Archives/edgar/data/2023554/000202355425000034/sndk-20250627.htm\"\n}\n]\n}"
+    },
+    {
+      "ts": "2026-11-10T19:39:39.345+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-SNDK-004",
+      "tool": "xbrl_facts",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000034/sndk-20250627.htm",
+        "concept": "GoodwillImpairmentLoss",
+        "period_end": "2025-06-27",
+        "include_dimensional": false,
+        "limit": 40
+      },
+      "seconds": 0.796,
+      "infra_failure": false,
+      "result_chars": 1096,
+      "result_preview": "{\n\"total_matches\": 5,\n\"facts\": [\n{\n\"id\": \"f-140\",\n\"concept\": \"us-gaap:GoodwillImpairmentLoss\",\n\"context\": \"c-1\",\n\"text\": \"1,830\",\n\"scale\": \"6\",\n\"sign\": null,\n\"decimals\": \"-6\",\n\"unit\": \"usd\",\n\"numeric\": true,\n\"period\": \"2024-06-29..2025-06-27\"\n},\n{\n\"id\": \"f-221\",\n\"concept\": \"us-gaap:GoodwillImpairmentLoss\",\n\"context\": \"c-1\",\n\"text\": \"1,830\",\n\"scale\": \"6\",\n\"sign\": null,\n\"decimals\": \"-6\",\n\"unit\": \"usd\",\n\"numeric\": true,\n\"period\": \"2024-06-29..2025-06-27\"\n},\n{\n\"id\": \"f-478\",\n\"concept\": \"us-gaap:GoodwillImpairmentLoss\",\n\"context\": \"c-1\",\n\"text\": \"1.8\",\n\"scale\": \"9\",\n\"sign\": null,\n\"decimals\": \"-8\",\n"
+    },
+    {
+      "ts": "2026-11-10T19:39:42.468+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-SNDK-004",
+      "tool": "calculate",
+      "args": {
+        "expression": "fy - nm",
+        "variables": {
+          "fy": 1830,
+          "nm": 1830
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 1,
+      "result_preview": "0"
+    },
+    {
+      "ts": "2026-11-10T19:39:42.513+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-SNDK-004",
+      "tool": "calculate",
+      "args": {
+        "expression": "(q3 - q4)/imp*100",
+        "variables": {
+          "q3": 1830,
+          "q4": 0,
+          "imp": 1899
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 41,
+      "result_preview": "96.36650868878357030015797788309636650869"
+    },
+    {
+      "ts": "2026-11-10T19:39:48.360+00:00",
+      "event": "submit_answer",
+      "id": "RAIN-V2-SNDK-004",
+      "input": {
+        "answer": {
+          "q4_impairment": 0,
+          "charge_reduction": 1830,
+          "charge_reduction_share": 96.37
+        },
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000034/sndk-20250627.htm",
+            "locator": "FY2025 10-K Consolidated Statements of Operations, fiscal year ended June 27, 2025: Goodwill impairment 1,830; XBRL us-gaap:GoodwillImpairmentLoss f-140"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm",
+            "locator": "Q3 10-Q Condensed Consolidated Statements of Operations, nine months ended March 28, 2025: Goodwill impairment 1,830; XBRL f-124 (three-month f-122 = 1,830)"
+          }
+        ],
+        "unrounded": {
+          "q4_impairment": 0,
+          "charge_reduction": 1830,
+          "charge_reduction_share": 96.36650868878357
+        },
+        "notes": "Q4 impairment = FY 1830 - 9M 1830 = 0; reduction = Step 2 Q3 impairment 1830 - 0 = 1830; share = 1830 / Step 3 reported improvement 1899 * 100 = 96.37 percent (arithmetic bridge only)."
+      }
+    }
+  ]
+}
