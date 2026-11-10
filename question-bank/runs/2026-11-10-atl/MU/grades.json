@@ -1,0 +1,367 @@
+[
+  {
+    "id": "RAIN-V2-MU-001",
+    "status": "answered",
+    "fields": {
+      "rev25": {
+        "expected": "37378",
+        "got": 37378,
+        "ok": true,
+        "rule": "expected 37378 ±0"
+      },
+      "gp25": {
+        "expected": "14873",
+        "got": 14873,
+        "ok": true,
+        "rule": "expected 14873 ±0"
+      },
+      "rev24": {
+        "expected": "25111",
+        "got": 25111,
+        "ok": true,
+        "rule": "expected 25111 ±0"
+      },
+      "gp24": {
+        "expected": "5613",
+        "got": 5613,
+        "ok": true,
+        "rule": "expected 5613 ±0"
+      },
+      "gm25": {
+        "expected": "39.79",
+        "got": 39.79,
+        "ok": true,
+        "rule": "expected 39.79 ±0.01"
+      },
+      "gm_change": {
+        "expected": "17.44",
+        "got": 17.44,
+        "ok": true,
+        "rule": "expected 17.44 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000028/mu-20250828.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000028/mu-20250828.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000028/mu-20250828.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "gm25",
+        "ok": true
+      },
+      {
+        "field": "gm_change",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-MU-002",
+    "status": "answered",
+    "fields": {
+      "q4_rev": {
+        "expected": "11315.000",
+        "got": 11315,
+        "ok": true,
+        "rule": "expected 11315.000 ±0.001"
+      },
+      "q4_gp": {
+        "expected": "5054.000",
+        "got": 5054,
+        "ok": true,
+        "rule": "expected 5054.000 ±0.001"
+      },
+      "q4_gm": {
+        "expected": "44.67",
+        "got": 44.67,
+        "ok": true,
+        "rule": "expected 44.67 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000021/mu-20250529.htm",
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000028/mu-20250828.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000021/mu-20250529.htm",
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000028/mu-20250828.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000021/mu-20250529.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "q4_rev",
+        "ok": true
+      },
+      {
+        "field": "q4_gp",
+        "ok": true
+      },
+      {
+        "field": "q4_gm",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-MU-003",
+    "status": "answered",
+    "fields": {
+      "actual_rev": {
+        "expected": "11315",
+        "got": 11315,
+        "ok": true,
+        "rule": "expected 11315 ±0"
+      },
+      "actual_gp": {
+        "expected": "5054",
+        "got": 5054,
+        "ok": true,
+        "rule": "expected 5054 ±0"
+      },
+      "actual_gm": {
+        "expected": "44.67",
+        "got": 44.67,
+        "ok": true,
+        "rule": "expected 44.67 ±0.01"
+      },
+      "revenue_difference": {
+        "expected": "0.000",
+        "got": 0,
+        "ok": true,
+        "rule": "expected 0.000 ±0.001"
+      },
+      "gross_profit_difference": {
+        "expected": "0.000",
+        "got": 0,
+        "ok": true,
+        "rule": "expected 0.000 ±0.001"
+      },
+      "reconciles": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.333,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.333,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000021/mu-20250529.htm",
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000024/a2025q4ex991-pressrelease.htm",
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000028/mu-20250828.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000024/a2025q4ex991-pressrelease.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000021/mu-20250529.htm",
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000028/mu-20250828.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000024/a2025q4ex991-pressrelease.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "revenue_difference",
+        "ok": true
+      },
+      {
+        "field": "gross_profit_difference",
+        "ok": true
+      },
+      {
+        "field": "actual_gm",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-MU-004",
+    "status": "answered",
+    "fields": {
+      "low": {
+        "expected": "12200.000",
+        "got": 12200,
+        "ok": true,
+        "rule": "expected 12200.000 ±0.001"
+      },
+      "high": {
+        "expected": "12800.000",
+        "got": 12800,
+        "ok": true,
+        "rule": "expected 12800.000 ±0.001"
+      },
+      "low_growth": {
+        "expected": "7.82",
+        "got": 7.82,
+        "ok": true,
+        "rule": "expected 7.82 ±0.01"
+      },
+      "high_growth": {
+        "expected": "13.12",
+        "got": 13.12,
+        "ok": true,
+        "rule": "expected 13.12 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000024/a2025q4ex991-pressrelease.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000024/a2025q4ex991-pressrelease.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000024/a2025q4ex991-pressrelease.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "low",
+        "ok": true
+      },
+      {
+        "field": "high",
+        "ok": true
+      },
+      {
+        "field": "low_growth",
+        "ok": true
+      },
+      {
+        "field": "high_growth",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-MU-005",
+    "status": "answered",
+    "fields": {
+      "gm_low": {
+        "expected": "49.50",
+        "got": 49.5,
+        "ok": true,
+        "rule": "expected 49.50 ±0.01"
+      },
+      "uplift": {
+        "expected": "4.83",
+        "got": 4.83,
+        "ok": true,
+        "rule": "expected 4.83 ±0.01"
+      },
+      "both_pass": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000024/a2025q4ex991-pressrelease.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000024/a2025q4ex991-pressrelease.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312525000024/a2025q4ex991-pressrelease.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "gm_low",
+        "ok": true
+      },
+      {
+        "field": "uplift",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 4,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  }
+]
