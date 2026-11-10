@@ -1,0 +1,212 @@
+{
+  "id": "RAIN-V2-NTAP-002",
+  "step": 2,
+  "status": "answered",
+  "seconds": 11.21,
+  "tool_call_count": 5,
+  "sec_infra_failures": 0,
+  "submit_count": 1,
+  "question": "Using Step 1's FCF, retrieve FY2025 cash dividends and common-stock repurchases from the same cash-flow statement. Calculate total shareholder cash returns and the signed funding gap, defined as returns minus FCF. A positive gap means simple FCF alone did not cover those returns; do not infer the specific financing source. Return dividends: number (USD million); buybacks: number (USD million); cash_returns: number (USD million); funding_gap: number (USD million). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+  "submitted": {
+    "answer": {
+      "dividends": 424,
+      "buybacks": 1150,
+      "cash_returns": 1574,
+      "funding_gap": 236
+    },
+    "citations": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+        "locator": "Consolidated Statements of Cash Flows FY2025, financing activities: Dividends paid XBRL F_9936df1b-82b6-4e96-8501-14bd3b11eb48; Repurchase of common stock XBRL F_5c042745-d155-47d8-808a-04bf54e496af"
+      }
+    ],
+    "unrounded": {
+      "dividends": 424,
+      "buybacks": 1150,
+      "cash_returns": 1574,
+      "funding_gap": 236
+    },
+    "notes": "Reused Step 1 FCF 1338 (unrounded). cash_returns = 424 + 1150; funding_gap = 1574 - 1338 via calculate."
+  },
+  "grade": {
+    "id": "RAIN-V2-NTAP-002",
+    "status": "answered",
+    "fields": {
+      "dividends": {
+        "expected": "424",
+        "got": 424,
+        "ok": true,
+        "rule": "expected 424 ±0"
+      },
+      "buybacks": {
+        "expected": "1150",
+        "got": 1150,
+        "ok": true,
+        "rule": "expected 1150 ±0"
+      },
+      "cash_returns": {
+        "expected": "1574.000",
+        "got": 1574,
+        "ok": true,
+        "rule": "expected 1574.000 ±0.001"
+      },
+      "funding_gap": {
+        "expected": "236.000",
+        "got": 236,
+        "ok": true,
+        "rule": "expected 236.000 ±0.001"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "cash_returns",
+        "ok": true
+      },
+      {
+        "field": "funding_gap",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  "events": [
+    {
+      "ts": "2026-11-10T19:39:18.081+00:00",
+      "event": "step_start",
+      "id": "RAIN-V2-NTAP-002",
+      "step": 2,
+      "prompt": "Step 2 of 5 — question RAIN-V2-NTAP-002 (depends on: RAIN-V2-NTAP-001)\n\nUsing Step 1's FCF, retrieve FY2025 cash dividends and common-stock repurchases from the same cash-flow statement. Calculate total shareholder cash returns and the signed funding gap, defined as returns minus FCF. A positive gap means simple FCF alone did not cover those returns; do not infer the specific financing source. Return dividends: number (USD million); buybacks: number (USD million); cash_returns: number (USD million); funding_gap: number (USD million). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.\n\nDocuments in scope:\n- NetApp, Inc. (CIK 0001002047): 10-K filed 2025-06-09, period ending 2025-04-25"
+    },
+    {
+      "ts": "2026-11-10T19:39:21.487+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-NTAP-002",
+      "tool": "read_document",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+        "offset": 224300,
+        "max_chars": 1500
+      },
+      "seconds": 0.14,
+      "infra_failure": false,
+      "result_chars": 1532,
+      "result_preview": "[chars 224300-225800 of 358189]\nawards\n(199\n)\n(127\n)\n(84\n)\nRepurchase of common stock\n(1,150\n)\n(900\n)\n(850\n)\nIssuances of debt, net of issuance costs\n1,240\n—\n—\nRepayments and extinguishment of debt\n(400\n)\n—\n(250\n)\nDividends paid\n(424\n)\n(416\n)\n(432\n)\nOther financing activities, net\n(3\n)\n(1\n)\n(5\n)\nNet cash used in financing activities\n(828\n)\n(1,344\n)\n(1,513\n)\nEffect of exchange rate changes on cash, cash equivalents and restricted cash\n15\n(19\n)\n(1\n)\nNet change in cash, cash equivalents and restricted cash\n840\n(413\n)\n(1,797\n)\nCash, cash equivalents and restricted cash:\nBeginning of period\n1,909\n2"
+    },
+    {
+      "ts": "2026-11-10T19:39:21.653+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-NTAP-002",
+      "tool": "xbrl_facts",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+        "concept": "PaymentsOfDividends",
+        "period_end": "2025-04-25"
+      },
+      "seconds": 0.121,
+      "infra_failure": false,
+      "result_chars": 313,
+      "result_preview": "{\n\"total_matches\": 1,\n\"facts\": [\n{\n\"id\": \"F_9936df1b-82b6-4e96-8501-14bd3b11eb48\",\n\"concept\": \"us-gaap:PaymentsOfDividends\",\n\"context\": \"C_f2fb2466-cb01-4ab5-b44d-0d5b9de47556\",\n\"text\": \"424\",\n\"scale\": \"6\",\n\"sign\": null,\n\"decimals\": \"-6\",\n\"unit\": \"U_USD\",\n\"numeric\": true,\n\"period\": \"2024-04-27..2025-04-25\"\n}\n]\n}"
+    },
+    {
+      "ts": "2026-11-10T19:39:21.812+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-NTAP-002",
+      "tool": "xbrl_facts",
+      "args": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+        "concept": "PaymentsForRepurchaseOfCommonStock",
+        "period_end": "2025-04-25"
+      },
+      "seconds": 0.114,
+      "infra_failure": false,
+      "result_chars": 624,
+      "result_preview": "{\n\"total_matches\": 2,\n\"facts\": [\n{\n\"id\": \"F_5c042745-d155-47d8-808a-04bf54e496af\",\n\"concept\": \"us-gaap:PaymentsForRepurchaseOfCommonStock\",\n\"context\": \"C_f2fb2466-cb01-4ab5-b44d-0d5b9de47556\",\n\"text\": \"1,150\",\n\"scale\": \"6\",\n\"sign\": null,\n\"decimals\": \"-6\",\n\"unit\": \"U_USD\",\n\"numeric\": true,\n\"period\": \"2024-04-27..2025-04-25\"\n},\n{\n\"id\": \"F_a8c64d3d-1560-4586-ad98-d2f85ace3004\",\n\"concept\": \"us-gaap:PaymentsForRepurchaseOfCommonStock\",\n\"context\": \"C_b2a51039-df66-469b-8c70-462ec2ff7147\",\n\"text\": \"16.8\",\n\"scale\": \"9\",\n\"sign\": null,\n\"decimals\": \"-8\",\n\"unit\": \"U_USD\",\n\"numeric\": true,\n\"period\": \"2003-"
+    },
+    {
+      "ts": "2026-11-10T19:39:24.302+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-NTAP-002",
+      "tool": "calculate",
+      "args": {
+        "expression": "d + b",
+        "variables": {
+          "d": 424,
+          "b": 1150
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 4,
+      "result_preview": "1574"
+    },
+    {
+      "ts": "2026-11-10T19:39:24.349+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-NTAP-002",
+      "tool": "calculate",
+      "args": {
+        "expression": "d + b - fcf",
+        "variables": {
+          "d": 424,
+          "b": 1150,
+          "fcf": 1338
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 3,
+      "result_preview": "236"
+    },
+    {
+      "ts": "2026-11-10T19:39:29.296+00:00",
+      "event": "submit_answer",
+      "id": "RAIN-V2-NTAP-002",
+      "input": {
+        "answer": {
+          "dividends": 424,
+          "buybacks": 1150,
+          "cash_returns": 1574,
+          "funding_gap": 236
+        },
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+            "locator": "Consolidated Statements of Cash Flows FY2025, financing activities: Dividends paid XBRL F_9936df1b-82b6-4e96-8501-14bd3b11eb48; Repurchase of common stock XBRL F_5c042745-d155-47d8-808a-04bf54e496af"
+          }
+        ],
+        "unrounded": {
+          "dividends": 424,
+          "buybacks": 1150,
+          "cash_returns": 1574,
+          "funding_gap": 236
+        },
+        "notes": "Reused Step 1 FCF 1338 (unrounded). cash_returns = 424 + 1150; funding_gap = 1574 - 1338 via calculate."
+      }
+    }
+  ]
+}
