@@ -1,0 +1,12 @@
+{
+  "run_id": "2026-11-10-atl",
+  "model": "claude-opus-5-5 (Claude Code subagent)",
+  "provider": "Claude Code subagent",
+  "mode": "end_to_end",
+  "started_at": "2026-11-10T19:37:30+00:00",
+  "runner": "AgenticTrading dashboard/scripts/run_sec_question_bank.py (agent CLI: question/tool/submit/assemble)",
+  "context_policy": "one fresh subagent per company; its five steps run in order in that one context; no correct prior state injected",
+  "isolation": "the subagent was instructed to use only the runner's SEC tools and not to open the question-bank directory; this is instruction-only, not enforced by a sandbox",
+  "token_accounting": "per-step tokens are not available from a subagent; per-company totals are recorded in SUMMARY",
+  "sec_access": "www.sec.gov / data.sec.gov with a declared User-Agent, <=~6 requests/s per process, disk cache"
+}
