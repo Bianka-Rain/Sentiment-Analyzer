@@ -1,0 +1,207 @@
+{
+  "id": "RAIN-V2-MRAM-004",
+  "step": 4,
+  "status": "answered",
+  "seconds": 9.29,
+  "tool_call_count": 3,
+  "sec_infra_failures": 0,
+  "submit_count": 1,
+  "question": "Continue from Step 3's Q2 midpoint, Step 2's actual Q1 revenue and Step 1's FY2024 revenue. Assume Q2 lands at the midpoint. Calculate first-half revenue, the second-half revenue required to match FY2024, and the average required in each of Q3 and Q4. This is user scenario arithmetic, not company H2 guidance. Return h1_scenario: number (USD million); required_h2: number (USD million); required_quarter_average: number (USD million). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+  "submitted": {
+    "answer": {
+      "h1_scenario": 26.138,
+      "required_h2": 24.264,
+      "required_quarter_average": 12.132
+    },
+    "citations": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+        "locator": "Statements of Income and Comprehensive Income: FY2024 total revenue 50,402 thousand (XBRL Tc_jutJA6h74k24C4eONuMtQQ_5_3)"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm",
+        "locator": "Statements of Operations: Q1 2025 total revenue 13,138 thousand (XBRL Tc_FjkhCA801EamRv_YKiOc5Q_5_3)"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "locator": "Exhibit 99.1 Business Outlook: Q2 2025 revenue guidance $12.5M-$13.5M, midpoint 13.0"
+      }
+    ],
+    "unrounded": {
+      "fy2024_revenue": 50.402,
+      "q1_revenue": 13.138,
+      "q2_mid": 13,
+      "h1_scenario": 26.138,
+      "required_h2": 24.264,
+      "required_quarter_average": 12.132
+    },
+    "notes": "Reused Step 1 FY2024 revenue 50.402, Step 2 Q1 revenue 13.138 and Step 3 Q2 midpoint 13.0. H1 = Q1 + Q2 midpoint; required H2 = FY2024 - H1; quarterly average = H2/2. User scenario arithmetic, not company H2 guidance."
+  },
+  "grade": {
+    "id": "RAIN-V2-MRAM-004",
+    "status": "answered",
+    "fields": {
+      "h1_scenario": {
+        "expected": "26.138",
+        "got": 26.138,
+        "ok": true,
+        "rule": "expected 26.138 ±0.001"
+      },
+      "required_h2": {
+        "expected": "24.264",
+        "got": 24.264,
+        "ok": true,
+        "rule": "expected 24.264 ±0.001"
+      },
+      "required_quarter_average": {
+        "expected": "12.132",
+        "got": 12.132,
+        "ok": true,
+        "rule": "expected 12.132 ±0.001"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "h1_scenario",
+        "ok": true
+      },
+      {
+        "field": "required_h2",
+        "ok": true
+      },
+      {
+        "field": "required_quarter_average",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  "events": [
+    {
+      "ts": "2026-11-10T19:40:04.709+00:00",
+      "event": "step_start",
+      "id": "RAIN-V2-MRAM-004",
+      "step": 4,
+      "prompt": "Step 4 of 5 — question RAIN-V2-MRAM-004 (depends on: RAIN-V2-MRAM-001, RAIN-V2-MRAM-002, RAIN-V2-MRAM-003)\n\nContinue from Step 3's Q2 midpoint, Step 2's actual Q1 revenue and Step 1's FY2024 revenue. Assume Q2 lands at the midpoint. Calculate first-half revenue, the second-half revenue required to match FY2024, and the average required in each of Q3 and Q4. This is user scenario arithmetic, not company H2 guidance. Return h1_scenario: number (USD million); required_h2: number (USD million); required_quarter_average: number (USD million). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.\n\nDocuments in scope:\n- Everspin Technologies, Inc. (CIK 0001438423): 10-Q filed 2025-04-30, period ending 2025-03-31\n- Everspin Technologies, Inc. (CIK 0001438423): 8-K filed 2025-04-30, period ending 2025-04-30\n- Everspin Technologies, Inc. (CIK 0001438423): 10-K filed 2025-02-27, period ending 2024-12-31"
+    },
+    {
+      "ts": "2026-11-10T19:40:07.492+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-004",
+      "tool": "calculate",
+      "args": {
+        "expression": "q1+q2",
+        "variables": {
+          "q1": 13.138,
+          "q2": 13
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 6,
+      "result_preview": "26.138"
+    },
+    {
+      "ts": "2026-11-10T19:40:07.537+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-004",
+      "tool": "calculate",
+      "args": {
+        "expression": "fy-(q1+q2)",
+        "variables": {
+          "fy": 50.402,
+          "q1": 13.138,
+          "q2": 13
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 6,
+      "result_preview": "24.264"
+    },
+    {
+      "ts": "2026-11-10T19:40:07.581+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-MRAM-004",
+      "tool": "calculate",
+      "args": {
+        "expression": "(fy-(q1+q2))/2",
+        "variables": {
+          "fy": 50.402,
+          "q1": 13.138,
+          "q2": 13
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 6,
+      "result_preview": "12.132"
+    },
+    {
+      "ts": "2026-11-10T19:40:14.001+00:00",
+      "event": "submit_answer",
+      "id": "RAIN-V2-MRAM-004",
+      "input": {
+        "answer": {
+          "h1_scenario": 26.138,
+          "required_h2": 24.264,
+          "required_quarter_average": 12.132
+        },
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm",
+            "locator": "Statements of Income and Comprehensive Income: FY2024 total revenue 50,402 thousand (XBRL Tc_jutJA6h74k24C4eONuMtQQ_5_3)"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025006020/mram-20250331x10q.htm",
+            "locator": "Statements of Operations: Q1 2025 total revenue 13,138 thousand (XBRL Tc_FjkhCA801EamRv_YKiOc5Q_5_3)"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1438423/000155837025005987/mram-20250430xex99d1.htm",
+            "locator": "Exhibit 99.1 Business Outlook: Q2 2025 revenue guidance $12.5M-$13.5M, midpoint 13.0"
+          }
+        ],
+        "unrounded": {
+          "fy2024_revenue": 50.402,
+          "q1_revenue": 13.138,
+          "q2_mid": 13,
+          "h1_scenario": 26.138,
+          "required_h2": 24.264,
+          "required_quarter_average": 12.132
+        },
+        "notes": "Reused Step 1 FY2024 revenue 50.402, Step 2 Q1 revenue 13.138 and Step 3 Q2 midpoint 13.0. H1 = Q1 + Q2 midpoint; required H2 = FY2024 - H1; quarterly average = H2/2. User scenario arithmetic, not company H2 guidance."
+      }
+    }
+  ]
+}
