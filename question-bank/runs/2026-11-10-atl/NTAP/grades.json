@@ -1,0 +1,317 @@
+[
+  {
+    "id": "RAIN-V2-NTAP-001",
+    "status": "answered",
+    "fields": {
+      "ocf": {
+        "expected": "1506",
+        "got": 1506,
+        "ok": true,
+        "rule": "expected 1506 ±0"
+      },
+      "capex": {
+        "expected": "168",
+        "got": 168,
+        "ok": true,
+        "rule": "expected 168 ±0"
+      },
+      "fcf": {
+        "expected": "1338.000",
+        "got": 1338,
+        "ok": true,
+        "rule": "expected 1338.000 ±0.001"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "fcf",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 2,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-NTAP-002",
+    "status": "answered",
+    "fields": {
+      "dividends": {
+        "expected": "424",
+        "got": 424,
+        "ok": true,
+        "rule": "expected 424 ±0"
+      },
+      "buybacks": {
+        "expected": "1150",
+        "got": 1150,
+        "ok": true,
+        "rule": "expected 1150 ±0"
+      },
+      "cash_returns": {
+        "expected": "1574.000",
+        "got": 1574,
+        "ok": true,
+        "rule": "expected 1574.000 ±0.001"
+      },
+      "funding_gap": {
+        "expected": "236.000",
+        "got": 236,
+        "ok": true,
+        "rule": "expected 236.000 ±0.001"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "cash_returns",
+        "ok": true
+      },
+      {
+        "field": "funding_gap",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-NTAP-003",
+    "status": "answered",
+    "fields": {
+      "max_buybacks": {
+        "expected": "914.000",
+        "got": 914,
+        "ok": true,
+        "rule": "expected 914.000 ±0.001"
+      },
+      "required_cut": {
+        "expected": "236",
+        "got": 236,
+        "ok": true,
+        "rule": "expected 236 ±0"
+      },
+      "cut_pct": {
+        "expected": "20.52",
+        "got": 20.52,
+        "ok": true,
+        "rule": "expected 20.52 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "max_buybacks",
+        "ok": true
+      },
+      {
+        "field": "cut_pct",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 1,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-NTAP-004",
+    "status": "answered",
+    "fields": {
+      "quarter_fcf": {
+        "expected": "620.000",
+        "got": 620,
+        "ok": true,
+        "rule": "expected 620.000 ±0.001"
+      },
+      "cash_surplus": {
+        "expected": "216.000",
+        "got": 216,
+        "ok": true,
+        "rule": "expected 216.000 ±0.001"
+      },
+      "pacing_excess": {
+        "expected": "71.500",
+        "got": 71.5,
+        "ok": true,
+        "rule": "expected 71.500 ±0.001"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+        "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+        "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "quarter_fcf",
+        "ok": true
+      },
+      {
+        "field": "cash_surplus",
+        "ok": true
+      },
+      {
+        "field": "pacing_excess",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-NTAP-005",
+    "status": "answered",
+    "fields": {
+      "over_pacing_benchmark": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      },
+      "cash_funding_shortfall": {
+        "expected": false,
+        "got": false,
+        "ok": true,
+        "rule": "expected False"
+      },
+      "cash_only_headroom": {
+        "expected": "216.000",
+        "got": 216,
+        "ok": true,
+        "rule": "expected 216.000 ±0.001"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+        "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+        "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+        "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "over_pacing_benchmark",
+        "ok": true
+      },
+      {
+        "field": "cash_funding_shortfall",
+        "ok": true
+      },
+      {
+        "field": "cash_only_headroom",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 1,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  }
+]

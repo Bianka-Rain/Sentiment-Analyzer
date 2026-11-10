@@ -1,0 +1,457 @@
+[
+  {
+    "id": "RAIN-V2-NTAP-001",
+    "step": 1,
+    "question": "Scenario: I am reviewing NetApp's capital-return budget. Determine whether dividends and buybacks were funded by simple FCF, set a no-external-funding buyback limit, then distinguish quarterly budget pacing from actual cash coverage. First, from the FY2025 10-K filed June 9, 2025 retrieve annual OCF and purchases of property and equipment. Define simple FCF as OCF less the positive capex outflow; calculate it for this workpaper. Return ocf: number (USD million); capex: number (USD million); fcf: number (USD million). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+    "status": "answered",
+    "submitted": {
+      "answer": {
+        "ocf": 1506,
+        "capex": 168,
+        "fcf": 1338
+      },
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+          "locator": "Consolidated Statements of Cash Flows FY2025: Net cash provided by operating activities XBRL F_a0fe11f1-2c4b-4d75-ab7a-175c8da6a420; Purchases of property and equipment XBRL F_8a8875e1-1c6e-40fc-a8f1-82d6747cc8fd"
+        }
+      ],
+      "unrounded": {
+        "ocf": 1506,
+        "capex": 168,
+        "fcf": 1338
+      },
+      "notes": "First step, no prior outputs. OCF and capex from FY2025 cash flow statement (scale 6, USD millions); FCF = 1506 - 168 via calculate."
+    },
+    "submit_count": 1,
+    "tool_calls": [
+      {
+        "tool": "edgar_list_filings",
+        "args": {
+          "cik": "0001002047",
+          "form": "10-K",
+          "filed_from": "2025-06-01",
+          "filed_to": "2025-06-30"
+        },
+        "seconds": 0.346,
+        "infra_failure": false,
+        "result_chars": 298,
+        "result_preview": "{\n\"company\": \"NetApp, Inc.\",\n\"filings\": [\n{\n\"form\": \"10-K\",\n\"filingDate\": \"2025-06-09\",\n\"reportDate\": \"2025-04-25\",\n\"accessionNumber\": \"0000950170-25-083705\",\n\"primaryDocument\": \"ntap-20250425.htm\",\n\"url\": \"https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm\"\n}\n]\n}"
+      },
+      {
+        "tool": "xbrl_facts",
+        "args": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+          "concept": "NetCashProvidedByUsedInOperatingActivities",
+          "period_end": "2025-04-25"
+        },
+        "seconds": 1.383,
+        "infra_failure": false,
+        "result_chars": 338,
+        "result_preview": "{\n\"total_matches\": 1,\n\"facts\": [\n{\n\"id\": \"F_a0fe11f1-2c4b-4d75-ab7a-175c8da6a420\",\n\"concept\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n\"context\": \"C_f2fb2466-cb01-4ab5-b44d-0d5b9de47556\",\n\"text\": \"1,506\",\n\"scale\": \"6\",\n\"sign\": null,\n\"decimals\": \"-6\",\n\"unit\": \"U_USD\",\n\"numeric\": true,\n\"period\": \"2024-04-27..2025-04-25\"\n}\n]\n}"
+      },
+      {
+        "tool": "xbrl_facts",
+        "args": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+          "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+          "period_end": "2025-04-25"
+        },
+        "seconds": 0.113,
+        "infra_failure": false,
+        "result_chars": 336,
+        "result_preview": "{\n\"total_matches\": 1,\n\"facts\": [\n{\n\"id\": \"F_8a8875e1-1c6e-40fc-a8f1-82d6747cc8fd\",\n\"concept\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n\"context\": \"C_f2fb2466-cb01-4ab5-b44d-0d5b9de47556\",\n\"text\": \"168\",\n\"scale\": \"6\",\n\"sign\": null,\n\"decimals\": \"-6\",\n\"unit\": \"U_USD\",\n\"numeric\": true,\n\"period\": \"2024-04-27..2025-04-25\"\n}\n]\n}"
+      },
+      {
+        "tool": "search_document",
+        "args": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+          "query": "Purchases of property and equipment",
+          "max_hits": 4,
+          "window": 300
+        },
+        "seconds": 0.144,
+        "infra_failure": false,
+        "result_chars": 645,
+        "result_preview": "--- offset 184048 ---\n a $400 million principal repayment of our 3.30% Senior Notes due September 2024, $424 million used for the payment of dividends, and $168 million in purchases of property and equipment. Net working capital was $1.2 billion as of April 25, 2025, an increase of $398 million when compared to April 26,\n--- offset 223890 ---\nflows from investing activities:\nPurchases of investments\n(1,782\n)\n(2,635\n)\n(1,269\n)\nMaturities, sales and collections of investments\n2,027\n2,055\n550\nPurchases of property and equipment\n(168\n)\n(155\n)\n(239\n)\nAcquisition of businesses, net of cash acquired\n"
+      },
+      {
+        "tool": "calculate",
+        "args": {
+          "expression": "ocf - capex",
+          "variables": {
+            "ocf": 1506,
+            "capex": 168
+          }
+        },
+        "seconds": 0.0,
+        "infra_failure": false,
+        "result_chars": 4,
+        "result_preview": "1338"
+      }
+    ],
+    "infra_failures": 0,
+    "seconds": 19.25,
+    "usage": {}
+  },
+  {
+    "id": "RAIN-V2-NTAP-002",
+    "step": 2,
+    "question": "Using Step 1's FCF, retrieve FY2025 cash dividends and common-stock repurchases from the same cash-flow statement. Calculate total shareholder cash returns and the signed funding gap, defined as returns minus FCF. A positive gap means simple FCF alone did not cover those returns; do not infer the specific financing source. Return dividends: number (USD million); buybacks: number (USD million); cash_returns: number (USD million); funding_gap: number (USD million). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+    "status": "answered",
+    "submitted": {
+      "answer": {
+        "dividends": 424,
+        "buybacks": 1150,
+        "cash_returns": 1574,
+        "funding_gap": 236
+      },
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+          "locator": "Consolidated Statements of Cash Flows FY2025, financing activities: Dividends paid XBRL F_9936df1b-82b6-4e96-8501-14bd3b11eb48; Repurchase of common stock XBRL F_5c042745-d155-47d8-808a-04bf54e496af"
+        }
+      ],
+      "unrounded": {
+        "dividends": 424,
+        "buybacks": 1150,
+        "cash_returns": 1574,
+        "funding_gap": 236
+      },
+      "notes": "Reused Step 1 FCF 1338 (unrounded). cash_returns = 424 + 1150; funding_gap = 1574 - 1338 via calculate."
+    },
+    "submit_count": 1,
+    "tool_calls": [
+      {
+        "tool": "read_document",
+        "args": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+          "offset": 224300,
+          "max_chars": 1500
+        },
+        "seconds": 0.14,
+        "infra_failure": false,
+        "result_chars": 1532,
+        "result_preview": "[chars 224300-225800 of 358189]\nawards\n(199\n)\n(127\n)\n(84\n)\nRepurchase of common stock\n(1,150\n)\n(900\n)\n(850\n)\nIssuances of debt, net of issuance costs\n1,240\n—\n—\nRepayments and extinguishment of debt\n(400\n)\n—\n(250\n)\nDividends paid\n(424\n)\n(416\n)\n(432\n)\nOther financing activities, net\n(3\n)\n(1\n)\n(5\n)\nNet cash used in financing activities\n(828\n)\n(1,344\n)\n(1,513\n)\nEffect of exchange rate changes on cash, cash equivalents and restricted cash\n15\n(19\n)\n(1\n)\nNet change in cash, cash equivalents and restricted cash\n840\n(413\n)\n(1,797\n)\nCash, cash equivalents and restricted cash:\nBeginning of period\n1,909\n2"
+      },
+      {
+        "tool": "xbrl_facts",
+        "args": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+          "concept": "PaymentsOfDividends",
+          "period_end": "2025-04-25"
+        },
+        "seconds": 0.121,
+        "infra_failure": false,
+        "result_chars": 313,
+        "result_preview": "{\n\"total_matches\": 1,\n\"facts\": [\n{\n\"id\": \"F_9936df1b-82b6-4e96-8501-14bd3b11eb48\",\n\"concept\": \"us-gaap:PaymentsOfDividends\",\n\"context\": \"C_f2fb2466-cb01-4ab5-b44d-0d5b9de47556\",\n\"text\": \"424\",\n\"scale\": \"6\",\n\"sign\": null,\n\"decimals\": \"-6\",\n\"unit\": \"U_USD\",\n\"numeric\": true,\n\"period\": \"2024-04-27..2025-04-25\"\n}\n]\n}"
+      },
+      {
+        "tool": "xbrl_facts",
+        "args": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+          "concept": "PaymentsForRepurchaseOfCommonStock",
+          "period_end": "2025-04-25"
+        },
+        "seconds": 0.114,
+        "infra_failure": false,
+        "result_chars": 624,
+        "result_preview": "{\n\"total_matches\": 2,\n\"facts\": [\n{\n\"id\": \"F_5c042745-d155-47d8-808a-04bf54e496af\",\n\"concept\": \"us-gaap:PaymentsForRepurchaseOfCommonStock\",\n\"context\": \"C_f2fb2466-cb01-4ab5-b44d-0d5b9de47556\",\n\"text\": \"1,150\",\n\"scale\": \"6\",\n\"sign\": null,\n\"decimals\": \"-6\",\n\"unit\": \"U_USD\",\n\"numeric\": true,\n\"period\": \"2024-04-27..2025-04-25\"\n},\n{\n\"id\": \"F_a8c64d3d-1560-4586-ad98-d2f85ace3004\",\n\"concept\": \"us-gaap:PaymentsForRepurchaseOfCommonStock\",\n\"context\": \"C_b2a51039-df66-469b-8c70-462ec2ff7147\",\n\"text\": \"16.8\",\n\"scale\": \"9\",\n\"sign\": null,\n\"decimals\": \"-8\",\n\"unit\": \"U_USD\",\n\"numeric\": true,\n\"period\": \"2003-"
+      },
+      {
+        "tool": "calculate",
+        "args": {
+          "expression": "d + b",
+          "variables": {
+            "d": 424,
+            "b": 1150
+          }
+        },
+        "seconds": 0.0,
+        "infra_failure": false,
+        "result_chars": 4,
+        "result_preview": "1574"
+      },
+      {
+        "tool": "calculate",
+        "args": {
+          "expression": "d + b - fcf",
+          "variables": {
+            "d": 424,
+            "b": 1150,
+            "fcf": 1338
+          }
+        },
+        "seconds": 0.0,
+        "infra_failure": false,
+        "result_chars": 3,
+        "result_preview": "236"
+      }
+    ],
+    "infra_failures": 0,
+    "seconds": 11.21,
+    "usage": {}
+  },
+  {
+    "id": "RAIN-V2-NTAP-003",
+    "step": 3,
+    "question": "Continue with Step 2's actual dividends, buybacks and funding gap. Under my hypothetical rule, retain those dividends but cap total shareholder returns at Step 1's FCF. Calculate maximum buybacks, the required reduction from actual buybacks, and the percentage reduction. This budget rule is not management guidance. Return max_buybacks: number (USD million); required_cut: number (USD million); cut_pct: number (percent). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+    "status": "answered",
+    "submitted": {
+      "answer": {
+        "max_buybacks": 914,
+        "required_cut": 236,
+        "cut_pct": 20.52
+      },
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+          "locator": "Consolidated Statements of Cash Flows FY2025: Net cash provided by operating activities F_a0fe11f1-2c4b-4d75-ab7a-175c8da6a420; Purchases of property and equipment F_8a8875e1-1c6e-40fc-a8f1-82d6747cc8fd; Dividends paid F_9936df1b-82b6-4e96-8501-14bd3b11eb48; Repurchase of common stock F_5c042745-d155-47d8-808a-04bf54e496af"
+        }
+      ],
+      "unrounded": {
+        "max_buybacks": 914,
+        "required_cut": 236,
+        "cut_pct": 20.52173913043478
+      },
+      "notes": "Reused Step 1 FCF 1338 and Step 2 dividends 424, buybacks 1150, funding gap 236. max_buybacks = FCF - dividends; required_cut = buybacks - max_buybacks (equals funding gap); cut_pct = cut / actual buybacks * 100. Hypothetical rule, not management guidance."
+    },
+    "submit_count": 1,
+    "tool_calls": [
+      {
+        "tool": "calculate",
+        "args": {
+          "expression": "fcf - d",
+          "variables": {
+            "d": 424,
+            "fcf": 1338
+          }
+        },
+        "seconds": 0.0,
+        "infra_failure": false,
+        "result_chars": 3,
+        "result_preview": "914"
+      },
+      {
+        "tool": "calculate",
+        "args": {
+          "expression": "b - (fcf - d)",
+          "variables": {
+            "d": 424,
+            "b": 1150,
+            "fcf": 1338
+          }
+        },
+        "seconds": 0.0,
+        "infra_failure": false,
+        "result_chars": 3,
+        "result_preview": "236"
+      },
+      {
+        "tool": "calculate",
+        "args": {
+          "expression": "gap / b * 100",
+          "variables": {
+            "gap": 236,
+            "b": 1150
+          }
+        },
+        "seconds": 0.0,
+        "infra_failure": false,
+        "result_chars": 41,
+        "result_preview": "20.52173913043478260869565217391304347826"
+      }
+    ],
+    "infra_failures": 0,
+    "seconds": 9.29,
+    "usage": {}
+  },
+  {
+    "id": "RAIN-V2-NTAP-004",
+    "step": 4,
+    "question": "Carry Step 3's maximum annual buyback budget forward solely as a hypothetical pacing benchmark, spread evenly over four quarters. In the FY2026 Q1 10-Q filed August 27, 2025, retrieve OCF, capex, dividends and repurchases for the three months ended July 25. Calculate quarterly FCF, cash remaining after returns, and actual buybacks minus one quarter of the hypothetical annual budget. Return quarter_fcf: number (USD million); cash_surplus: number (USD million); pacing_excess: number (USD million). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+    "status": "answered",
+    "submitted": {
+      "answer": {
+        "quarter_fcf": 620,
+        "cash_surplus": 216,
+        "pacing_excess": 71.5
+      },
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm",
+          "locator": "Condensed Consolidated Statements of Cash Flows, three months ended July 25, 2025: Net cash provided by operating activities F_5f63e9b1-dcc0-4f34-b07d-50c11cf00c1c; Purchases of property and equipment F_c21d39d6-d7b5-4837-87b2-dbfa6e69c505; Dividends paid F_476b7657-e9e0-4f4e-9ea0-a89d5309fea4; Repurchase of common stock F_9fc1fbf1-e8bf-4a2b-abde-11c948b6c576"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+          "locator": "FY2025 Consolidated Statements of Cash Flows (basis of Step 3 max_buybacks)"
+        }
+      ],
+      "unrounded": {
+        "quarter_fcf": 620,
+        "cash_surplus": 216,
+        "pacing_excess": 71.5,
+        "quarterly_budget": 228.5
+      },
+      "notes": "Reused Step 3 max_buybacks 914 (quarterly benchmark 914/4 = 228.5). Q1 FY2026 FCF = 673 - 53; cash_surplus = 620 - 104 dividends - 300 buybacks; pacing_excess = 300 - 228.5."
+    },
+    "submit_count": 1,
+    "tool_calls": [
+      {
+        "tool": "edgar_list_filings",
+        "args": {
+          "cik": "0001002047",
+          "form": "10-Q",
+          "filed_from": "2025-08-20",
+          "filed_to": "2025-09-05"
+        },
+        "seconds": 0.003,
+        "infra_failure": false,
+        "result_chars": 298,
+        "result_preview": "{\n\"company\": \"NetApp, Inc.\",\n\"filings\": [\n{\n\"form\": \"10-Q\",\n\"filingDate\": \"2025-08-27\",\n\"reportDate\": \"2025-07-25\",\n\"accessionNumber\": \"0001193125-25-189700\",\n\"primaryDocument\": \"ntap-20250725.htm\",\n\"url\": \"https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm\"\n}\n]\n}"
+      },
+      {
+        "tool": "xbrl_facts",
+        "args": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm",
+          "concept": "NetCashProvidedByUsedInOperatingActivities",
+          "period_end": "2025-07-25"
+        },
+        "seconds": 1.096,
+        "infra_failure": false,
+        "result_chars": 336,
+        "result_preview": "{\n\"total_matches\": 1,\n\"facts\": [\n{\n\"id\": \"F_5f63e9b1-dcc0-4f34-b07d-50c11cf00c1c\",\n\"concept\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n\"context\": \"C_05082623-6c4f-41f9-9b4d-1efc6387cf9d\",\n\"text\": \"673\",\n\"scale\": \"6\",\n\"sign\": null,\n\"decimals\": \"-6\",\n\"unit\": \"U_USD\",\n\"numeric\": true,\n\"period\": \"2025-04-26..2025-07-25\"\n}\n]\n}"
+      },
+      {
+        "tool": "xbrl_facts",
+        "args": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm",
+          "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+          "period_end": "2025-07-25"
+        },
+        "seconds": 0.063,
+        "infra_failure": false,
+        "result_chars": 335,
+        "result_preview": "{\n\"total_matches\": 1,\n\"facts\": [\n{\n\"id\": \"F_c21d39d6-d7b5-4837-87b2-dbfa6e69c505\",\n\"concept\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n\"context\": \"C_05082623-6c4f-41f9-9b4d-1efc6387cf9d\",\n\"text\": \"53\",\n\"scale\": \"6\",\n\"sign\": null,\n\"decimals\": \"-6\",\n\"unit\": \"U_USD\",\n\"numeric\": true,\n\"period\": \"2025-04-26..2025-07-25\"\n}\n]\n}"
+      },
+      {
+        "tool": "xbrl_facts",
+        "args": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm",
+          "concept": "PaymentsOfDividends",
+          "period_end": "2025-07-25"
+        },
+        "seconds": 0.063,
+        "infra_failure": false,
+        "result_chars": 313,
+        "result_preview": "{\n\"total_matches\": 1,\n\"facts\": [\n{\n\"id\": \"F_476b7657-e9e0-4f4e-9ea0-a89d5309fea4\",\n\"concept\": \"us-gaap:PaymentsOfDividends\",\n\"context\": \"C_05082623-6c4f-41f9-9b4d-1efc6387cf9d\",\n\"text\": \"104\",\n\"scale\": \"6\",\n\"sign\": null,\n\"decimals\": \"-6\",\n\"unit\": \"U_USD\",\n\"numeric\": true,\n\"period\": \"2025-04-26..2025-07-25\"\n}\n]\n}"
+      },
+      {
+        "tool": "xbrl_facts",
+        "args": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm",
+          "concept": "PaymentsForRepurchaseOfCommonStock",
+          "period_end": "2025-07-25"
+        },
+        "seconds": 0.059,
+        "infra_failure": false,
+        "result_chars": 328,
+        "result_preview": "{\n\"total_matches\": 1,\n\"facts\": [\n{\n\"id\": \"F_9fc1fbf1-e8bf-4a2b-abde-11c948b6c576\",\n\"concept\": \"us-gaap:PaymentsForRepurchaseOfCommonStock\",\n\"context\": \"C_05082623-6c4f-41f9-9b4d-1efc6387cf9d\",\n\"text\": \"300\",\n\"scale\": \"6\",\n\"sign\": null,\n\"decimals\": \"-6\",\n\"unit\": \"U_USD\",\n\"numeric\": true,\n\"period\": \"2025-04-26..2025-07-25\"\n}\n]\n}"
+      },
+      {
+        "tool": "search_document",
+        "args": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm",
+          "query": "Repurchase of common stock",
+          "max_hits": 3,
+          "window": 400
+        },
+        "seconds": 0.07,
+        "infra_failure": false,
+        "result_chars": 1262,
+        "result_preview": "--- offset 8369 ---\n51\n)\nCash flows from financing activities:\nProceeds from issuance of common stock under employee stock award plans\n54\n55\nPayments for taxes related to net share settlement of stock awards\n(57\n)\n(97\n)\nRepurchase of common stock\n(300\n)\n(400\n)\nRepayments and extinguishment of debt\n(750\n)\n—\nDividends paid\n(104\n)\n(107\n)\nOther financing activities, net\n—\n1\nNet cash used in financing activities\n(1,157\n)\n\n--- offset 9392 ---\n April 25, 2025\n201\n$\n1,106\n$\n—\n$\n(66\n)\n$\n1,040\nNet income\n—\n—\n233\n—\n233\nOther comprehensive income\n—\n—\n—\n26\n26\nIssuance of common stock under employee stock a"
+      },
+      {
+        "tool": "calculate",
+        "args": {
+          "expression": "ocf - capex",
+          "variables": {
+            "ocf": 673,
+            "capex": 53
+          }
+        },
+        "seconds": 0.0,
+        "infra_failure": false,
+        "result_chars": 6,
+        "result_preview": "6.2E+2"
+      },
+      {
+        "tool": "calculate",
+        "args": {
+          "expression": "ocf - capex - d - b",
+          "variables": {
+            "ocf": 673,
+            "capex": 53,
+            "d": 104,
+            "b": 300
+          }
+        },
+        "seconds": 0.0,
+        "infra_failure": false,
+        "result_chars": 3,
+        "result_preview": "216"
+      },
+      {
+        "tool": "calculate",
+        "args": {
+          "expression": "b - mb / 4",
+          "variables": {
+            "b": 300,
+            "mb": 914
+          }
+        },
+        "seconds": 0.0,
+        "infra_failure": false,
+        "result_chars": 4,
+        "result_preview": "71.5"
+      }
+    ],
+    "infra_failures": 0,
+    "seconds": 17.09,
+    "usage": {}
+  },
+  {
+    "id": "RAIN-V2-NTAP-005",
+    "step": 5,
+    "question": "Finish using Step 4's cash surplus and pacing excess. Return whether repurchases exceeded the equal-quarter budget benchmark, whether shareholder returns exceeded actual quarterly FCF, and the additional buyback headroom under the cash-coverage rule alone. Explain the distinction through these separate flags; a pacing overshoot does not automatically mean an external-funding shortfall. Return over_pacing_benchmark: boolean (boolean); cash_funding_shortfall: boolean (boolean); cash_only_headroom: number (USD million). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+    "status": "answered",
+    "submitted": {
+      "answer": {
+        "over_pacing_benchmark": true,
+        "cash_funding_shortfall": false,
+        "cash_only_headroom": 216
+      },
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312525189700/ntap-20250725.htm",
+          "locator": "Condensed Consolidated Statements of Cash Flows, three months ended July 25, 2025: OCF F_5f63e9b1-dcc0-4f34-b07d-50c11cf00c1c; capex F_c21d39d6-d7b5-4837-87b2-dbfa6e69c505; dividends F_476b7657-e9e0-4f4e-9ea0-a89d5309fea4; repurchases F_9fc1fbf1-e8bf-4a2b-abde-11c948b6c576"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm",
+          "locator": "FY2025 Consolidated Statements of Cash Flows (basis of annual buyback budget 914)"
+        }
+      ],
+      "unrounded": {
+        "cash_only_headroom": 216,
+        "pacing_excess": 71.5,
+        "cash_surplus": 216
+      },
+      "notes": "Reused Step 4 pacing_excess 71.5 (>0, so buybacks of 300 exceeded the 228.5 equal-quarter benchmark) and cash_surplus 216 (>0, so returns of 404 were covered by quarterly FCF 620, no shortfall). Cash-only headroom equals the 216 surplus; the pacing overshoot is a budget-timing issue, not an external-funding need."
+    },
+    "submit_count": 1,
+    "tool_calls": [],
+    "infra_failures": 0,
+    "seconds": 6.18,
+    "usage": {}
+  }
+]
