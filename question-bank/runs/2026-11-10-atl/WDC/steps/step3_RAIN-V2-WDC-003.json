@@ -1,0 +1,177 @@
+{
+  "id": "RAIN-V2-WDC-003",
+  "step": 3,
+  "status": "answered",
+  "seconds": 8.31,
+  "tool_call_count": 3,
+  "sec_infra_failures": 0,
+  "submit_count": 1,
+  "question": "Using the Step 2 amounts, calculate income from discontinued operations, its percentage of total net income, and the annual continuing net margin. Use total net income minus continuing income for the profit bridge. Retain the unrounded annual margin for the next comparison. Return discontinued_income: number (USD million); discontinued_share_pct: number (percent); annual_continuing_margin: number (percent). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+  "submitted": {
+    "answer": {
+      "discontinued_income": 246,
+      "discontinued_share_pct": 13.02,
+      "annual_continuing_margin": 17.26
+    },
+    "citations": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/106040/000010604025000038/wdc-20250627.htm",
+        "locator": "Consolidated Statements of Operations FY2025: Net income (f-193) 1,889, Net income from continuing operations (f-187) 1,643, Revenue, net (f-136) 9,520; Net income from discontinued operations line shows 246"
+      }
+    ],
+    "unrounded": {
+      "discontinued_income": 246,
+      "discontinued_share_pct": 13.022763366860772,
+      "annual_continuing_margin": 17.258403361344538
+    },
+    "notes": "Reused Step 2 revenue 9520, continuing income 1643, total net income 1889; discontinued = 1889-1643 = 246 (ties to the reported discontinued line), share = 246/1889, margin = 1643/9520."
+  },
+  "grade": {
+    "id": "RAIN-V2-WDC-003",
+    "status": "answered",
+    "fields": {
+      "discontinued_income": {
+        "expected": "246.000",
+        "got": 246,
+        "ok": true,
+        "rule": "expected 246.000 ±0.001"
+      },
+      "discontinued_share_pct": {
+        "expected": "13.02",
+        "got": 13.02,
+        "ok": true,
+        "rule": "expected 13.02 ±0.01"
+      },
+      "annual_continuing_margin": {
+        "expected": "17.26",
+        "got": 17.26,
+        "ok": true,
+        "rule": "expected 17.26 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000038/wdc-20250627.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000038/wdc-20250627.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000010604025000038/wdc-20250627.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "discontinued_income",
+        "ok": true
+      },
+      {
+        "field": "discontinued_share_pct",
+        "ok": true
+      },
+      {
+        "field": "annual_continuing_margin",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 2,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  "events": [
+    {
+      "ts": "2026-11-10T19:39:33.755+00:00",
+      "event": "step_start",
+      "id": "RAIN-V2-WDC-003",
+      "step": 3,
+      "prompt": "Step 3 of 5 — question RAIN-V2-WDC-003 (depends on: RAIN-V2-WDC-002)\n\nUsing the Step 2 amounts, calculate income from discontinued operations, its percentage of total net income, and the annual continuing net margin. Use total net income minus continuing income for the profit bridge. Retain the unrounded annual margin for the next comparison. Return discontinued_income: number (USD million); discontinued_share_pct: number (percent); annual_continuing_margin: number (percent). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.\n\nDocuments in scope:\n- Western Digital Corporation (CIK 0000106040): 10-K filed 2025-08-14, period ending 2025-06-27"
+    },
+    {
+      "ts": "2026-11-10T19:39:36.407+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-WDC-003",
+      "tool": "calculate",
+      "args": {
+        "expression": "t-c",
+        "variables": {
+          "t": 1889,
+          "c": 1643
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 3,
+      "result_preview": "246"
+    },
+    {
+      "ts": "2026-11-10T19:39:36.450+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-WDC-003",
+      "tool": "calculate",
+      "args": {
+        "expression": "(t-c)/t*100",
+        "variables": {
+          "t": 1889,
+          "c": 1643
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 41,
+      "result_preview": "13.02276336686077289571201694017998941239"
+    },
+    {
+      "ts": "2026-11-10T19:39:36.493+00:00",
+      "event": "tool_call",
+      "id": "RAIN-V2-WDC-003",
+      "tool": "calculate",
+      "args": {
+        "expression": "c/r*100",
+        "variables": {
+          "r": 9520,
+          "c": 1643
+        }
+      },
+      "seconds": 0.0,
+      "infra_failure": false,
+      "result_chars": 41,
+      "result_preview": "17.25840336134453781512605042016806722689"
+    },
+    {
+      "ts": "2026-11-10T19:39:42.062+00:00",
+      "event": "submit_answer",
+      "id": "RAIN-V2-WDC-003",
+      "input": {
+        "answer": {
+          "discontinued_income": 246,
+          "discontinued_share_pct": 13.02,
+          "annual_continuing_margin": 17.26
+        },
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000010604025000038/wdc-20250627.htm",
+            "locator": "Consolidated Statements of Operations FY2025: Net income (f-193) 1,889, Net income from continuing operations (f-187) 1,643, Revenue, net (f-136) 9,520; Net income from discontinued operations line shows 246"
+          }
+        ],
+        "unrounded": {
+          "discontinued_income": 246,
+          "discontinued_share_pct": 13.022763366860772,
+          "annual_continuing_margin": 17.258403361344538
+        },
+        "notes": "Reused Step 2 revenue 9520, continuing income 1643, total net income 1889; discontinued = 1889-1643 = 246 (ties to the reported discontinued line), share = 246/1889, margin = 1643/9520."
+      }
+    }
+  ]
+}
