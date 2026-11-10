@@ -1,0 +1,308 @@
+[
+  {
+    "id": "RAIN-V2-SNDK-001",
+    "status": "answered",
+    "fields": {
+      "operating_income": {
+        "expected": "-1881",
+        "got": -1881,
+        "ok": true,
+        "rule": "expected -1881 ±0"
+      },
+      "net_income": {
+        "expected": "-1933",
+        "got": -1933,
+        "ok": true,
+        "rule": "expected -1933 ±0"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [],
+    "prior_error_propagation": [],
+    "hops": 1,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-SNDK-002",
+    "status": "answered",
+    "fields": {
+      "q3_operating": {
+        "expected": "-1881",
+        "got": -1881,
+        "ok": true,
+        "rule": "expected -1881 ±0"
+      },
+      "q3_impairment": {
+        "expected": "1830",
+        "got": 1830,
+        "ok": true,
+        "rule": "expected 1830 ±0"
+      },
+      "q3_excluding_only_goodwill": {
+        "expected": "-51.000",
+        "got": -51,
+        "ok": true,
+        "rule": "expected -51.000 ±0.001"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "q3_excluding_only_goodwill",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 2,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-SNDK-003",
+    "status": "answered",
+    "fields": {
+      "q4_operating": {
+        "expected": "18",
+        "got": 18,
+        "ok": true,
+        "rule": "expected 18 ±0"
+      },
+      "reported_improvement": {
+        "expected": "1899.000",
+        "got": 1899,
+        "ok": true,
+        "rule": "expected 1899.000 ±0.001"
+      },
+      "vs_q3_single_charge_adjusted": {
+        "expected": "69.000",
+        "got": 69,
+        "ok": true,
+        "rule": "expected 69.000 ±0.001"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 1.0,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 5.0,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000119312525180782/d926236dex991.htm",
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000119312525180782/d926236dex991.htm",
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm"
+      ],
+      "missing": [],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000119312525180782/d926236dex991.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "reported_improvement",
+        "ok": true
+      },
+      {
+        "field": "vs_q3_single_charge_adjusted",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 2,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-SNDK-004",
+    "status": "answered",
+    "fields": {
+      "q4_impairment": {
+        "expected": "0.000",
+        "got": 0,
+        "ok": true,
+        "rule": "expected 0.000 ±0.001"
+      },
+      "charge_reduction": {
+        "expected": "1830.000",
+        "got": 1830,
+        "ok": true,
+        "rule": "expected 1830.000 ±0.001"
+      },
+      "charge_reduction_share": {
+        "expected": "96.37",
+        "got": 96.37,
+        "ok": true,
+        "rule": "expected 96.37 ±0.01"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.667,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.667,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000119312525180782/d926236dex991.htm",
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm",
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000034/sndk-20250627.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm",
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000034/sndk-20250627.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000119312525180782/d926236dex991.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm",
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000034/sndk-20250627.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "q4_impairment",
+        "ok": true
+      },
+      {
+        "field": "charge_reduction",
+        "ok": true
+      },
+      {
+        "field": "charge_reduction_share",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 4,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  {
+    "id": "RAIN-V2-SNDK-005",
+    "status": "answered",
+    "fields": {
+      "adjustment_condition": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      },
+      "gaap_guidance": {
+        "expected": null,
+        "got": null,
+        "ok": true,
+        "rule": "expected null"
+      },
+      "non_gaap_low": {
+        "expected": "0.70",
+        "got": 0.7,
+        "ok": true,
+        "rule": "expected 0.70 ±0"
+      },
+      "non_gaap_high": {
+        "expected": "0.90",
+        "got": 0.9,
+        "ok": true,
+        "rule": "expected 0.90 ±0"
+      },
+      "required_confirmation_available": {
+        "expected": false,
+        "got": false,
+        "ok": true,
+        "rule": "expected False"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.333,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.333,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000119312525180782/d926236dex991.htm",
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm",
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000034/sndk-20250627.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000119312525180782/d926236dex991.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000027/sndk-20250328.htm",
+        "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000034/sndk-20250627.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/2023554/000119312525180782/d926236dex991.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "adjustment_condition",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 3,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  }
+]
