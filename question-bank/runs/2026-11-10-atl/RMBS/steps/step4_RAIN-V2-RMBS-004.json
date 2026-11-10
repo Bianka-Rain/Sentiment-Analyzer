@@ -1,0 +1,117 @@
+{
+  "id": "RAIN-V2-RMBS-004",
+  "step": 4,
+  "status": "answered",
+  "seconds": 5.23,
+  "tool_call_count": 0,
+  "sec_infra_failures": 0,
+  "submit_count": 1,
+  "question": "Continue from Step 3's growth gap. Read the licensing-billings definition in the same release: classify whether it is a GAAP revenue metric or an operational invoicing metric adjusted for specified advance-payment differences. Return that classification, whether the previously calculated growth gap is nonzero, and whether substituting billings growth for GAAP royalty growth is supported by this definition. Return metric_basis: text (text); different_growth: boolean (boolean); substitution_supported: boolean (boolean). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.",
+  "submitted": {
+    "answer": {
+      "metric_basis": "operational invoicing metric (amounts invoiced to licensing customers, adjusted for advance-payment differences on variable licensing agreements), not GAAP revenue",
+      "different_growth": true,
+      "substitution_supported": false
+    },
+    "citations": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm",
+        "locator": "Exhibit 99.1, footnote (2) to Quarterly Financial Review - Supplemental Information table: Licensing billings is an operational metric reflecting amounts invoiced to licensing customers, adjusted for advanced payments for variable licensing agreements"
+      }
+    ],
+    "unrounded": {
+      "growth_gap": 39.83455731396863
+    },
+    "notes": "Reused Step 3 unrounded growth gap (39.8346 pp, nonzero). The release defines licensing billings as an operational invoicing metric, so it cannot substitute for GAAP royalty growth."
+  },
+  "grade": {
+    "id": "RAIN-V2-RMBS-004",
+    "status": "answered",
+    "fields": {
+      "metric_basis": {
+        "expected": "operational invoicing metric",
+        "got": "operational invoicing metric (amounts invoiced to licensing customers, adjusted for advance-payment differences on variable licensing agreements), not GAAP revenue",
+        "ok": true,
+        "rule": "expected 'operational invoicing metric' (text: containment match, review if borderline)"
+      },
+      "different_growth": {
+        "expected": true,
+        "got": true,
+        "ok": true,
+        "rule": "expected True"
+      },
+      "substitution_supported": {
+        "expected": false,
+        "got": false,
+        "ok": true,
+        "rule": "expected False"
+      }
+    },
+    "points": {
+      "answer": 2.0,
+      "evidence": 0.5,
+      "scope_units": 1.0,
+      "dependency_and_method": 1.0
+    },
+    "total": 4.5,
+    "max": 5,
+    "evidence": {
+      "required_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm",
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "cited_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm"
+      ],
+      "missing": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000075/rmbs-20250331.htm"
+      ],
+      "new_source_pages": [
+        "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm"
+      ],
+      "missing_new_source_pages": [],
+      "score_if_only_new_sources_required": 1.0
+    },
+    "scope_issues": [],
+    "method_checks": [
+      {
+        "field": "different_growth",
+        "ok": true
+      }
+    ],
+    "prior_error_propagation": [],
+    "hops": 2,
+    "grader_notes": "answer/evidence are rule-checked; scope_units and dependency_and_method are automatic heuristics (see runner docstring) and should be spot-checked by a human."
+  },
+  "events": [
+    {
+      "ts": "2026-11-10T19:39:45.616+00:00",
+      "event": "step_start",
+      "id": "RAIN-V2-RMBS-004",
+      "step": 4,
+      "prompt": "Step 4 of 5 — question RAIN-V2-RMBS-004 (depends on: RAIN-V2-RMBS-003)\n\nContinue from Step 3's growth gap. Read the licensing-billings definition in the same release: classify whether it is a GAAP revenue metric or an operational invoicing metric adjusted for specified advance-payment differences. Return that classification, whether the previously calculated growth gap is nonzero, and whether substituting billings growth for GAAP royalty growth is supported by this definition. Return metric_basis: text (text); different_growth: boolean (boolean); substitution_supported: boolean (boolean). Cite the SEC document and precise table/note/exhibit. Reuse prior-stage amounts without intermediate rounding; report percentages/ratios to two decimals and monetary derived amounts to three decimals unless specified.\n\nDocuments in scope:\n- Rambus Inc. (CIK 0000917273): 8-K filed 2025-04-28, period ending 2025-04-28\n- Rambus Inc. (CIK 0000917273): 10-Q filed 2025-04-29, period ending 2025-03-31"
+    },
+    {
+      "ts": "2026-11-10T19:39:50.842+00:00",
+      "event": "submit_answer",
+      "id": "RAIN-V2-RMBS-004",
+      "input": {
+        "answer": {
+          "metric_basis": "operational invoicing metric (amounts invoiced to licensing customers, adjusted for advance-payment differences on variable licensing agreements), not GAAP revenue",
+          "different_growth": true,
+          "substitution_supported": false
+        },
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/917273/000091727325000072/rmbs-ex991_2025331xer.htm",
+            "locator": "Exhibit 99.1, footnote (2) to Quarterly Financial Review - Supplemental Information table: Licensing billings is an operational metric reflecting amounts invoiced to licensing customers, adjusted for advanced payments for variable licensing agreements"
+          }
+        ],
+        "unrounded": {
+          "growth_gap": 39.83455731396863
+        },
+        "notes": "Reused Step 3 unrounded growth gap (39.8346 pp, nonzero). The release defines licensing billings as an operational invoicing metric, so it cannot substitute for GAAP royalty growth."
+      }
+    }
+  ]
+}
